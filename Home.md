@@ -14,6 +14,9 @@ observadores experientes e desenvolvedores. Nenhum conhecimento prévio é assum
 [Where do I start?](#where-do-i-start--por-onde-começo) ·
 [Coming from Astrometrica](#coming-from-astrometrica--vindo-do-astrometrica) ·
 [Map of the wiki](#map-of-the-wiki--mapa-da-wiki) ·
+[What's new in 1.2.2](#whats-new-in-122--novidades-da-122) ·
+[What's new in 1.2.1](#whats-new-in-121--novidades-da-121) ·
+[What's new in 1.2.0](#whats-new-in-120--novidades-da-120) ·
 [What's new in 1.1.0](#whats-new-in-110--novidades-da-110) ·
 [Validation status](#validation-status--estado-da-validação)
 
@@ -45,9 +48,9 @@ Think of it as: **camera → AstroFind → report for the MPC**.
 
 AstroFind is inspired by [Astrometrica](http://www.astrometrica.at/), the classic Windows tool
 used by amateur astronomers worldwide for this exact task (its author, Herbert Raab, is
-credited in **Help → About...**). AstroFind is a separate program written from scratch in
-modern C++ with the Qt 6 toolkit, and runs on Linux only. Current version: **1.1.0**
-(released 2026-09-24). License: **AGPL-3.0** (free software: you can read, change and share
+credited in **Help → About AstroFind...**). AstroFind is a separate program written from scratch in
+modern C++ with the Qt 6 toolkit, and runs on Linux only. Current version: **1.2.2**
+(released 2026-09-25). License: **AGPL-3.0** (free software: you can read, change and share
 the source code).
 
 🇧🇷 **Português**
@@ -73,9 +76,9 @@ Pense assim: **câmera → AstroFind → relatório para o MPC**.
 
 O AstroFind é inspirado no [Astrometrica](http://www.astrometrica.at/), a ferramenta clássica
 para Windows usada por astrônomos amadores do mundo todo para essa mesma tarefa (o autor,
-Herbert Raab, aparece nos créditos em **Ajuda → Sobre...**). O AstroFind é um programa
+Herbert Raab, aparece nos créditos em **Ajuda → Sobre o AstroFind...**). O AstroFind é um programa
 separado, escrito do zero em C++ moderno com o kit Qt 6, e roda só em Linux. Versão atual:
-**1.1.0** (lançada em 2026-09-24). Licença: **AGPL-3.0** (software livre: você pode ler,
+**1.2.2** (lançada em 2026-09-25). Licença: **AGPL-3.0** (software livre: você pode ler,
 alterar e compartilhar o código-fonte).
 
 ---
@@ -158,20 +161,20 @@ Portuguese UI label). The last column says what is **different**.
 | Step you know | In AstroFind (EN / PT) | What is different |
 |---|---|---|
 | Observer data, MPC code, camera | **File → Settings...** (`Ctrl+,`) / **Arquivo → Configurações...** — tabs Observer, Camera, Connections, Detection, Display, Legacy | The site can come from the FITS header, a built-in list of 84 observatories, manual coordinates, or "Telescópio Espacial". See [Settings](https://github.com/petrinhu/astrofind/wiki/Settings). |
-| Load the image series | **File → Load Images...** (`Ctrl+L`) / **Arquivo → Carregar Imagens...** | Also opens SER, XISF, TIFF/PNG, DSLR RAW, NASA PDS and archives (ZIP, TAR, 7Z, RAR). `Ctrl+L` is also given to **Tools → Light Curve…**, so the key may do nothing: use the menu or the toolbar. |
-| Dark / flat calibration | **File → Load Dark Frame...** / **Load Flat Field...** / **Calibration Wizard…** (PT **Carregar Dark Frame...** / **Carregar Flat Field...** / **Assistente de Calibração…**) | Masters can be built in the Calibration dock ("Build Master…"). Calibration is applied inside Data Reduction. |
-| Data Reduction | **Astrometry → Data Reduction...** (`Ctrl+A`) / **Astrometria → Redução de Dados...** | The plate solution comes from **astrometry.net** (online, free API key) or **ASTAP** (offline). Images that already have a WCS (sky-coordinate solution) in the header are skipped. |
-| Reference stars and known objects | **Tools → Known Object Overlay** (`Ctrl+K`) / **Ferramentas → Sobreposição de Objetos Conhecidos** | Reference stars: UCAC4 or Gaia DR3 via VizieR (online) or a local FITS table. Known objects: IMCCE SkyBoT online, with MPCORB.DAT as the offline fallback. |
-| Blink | **Tools → Blink Images** (`Ctrl+B`) / **Ferramentas → Piscar Imagens**; stop with `Ctrl+F9` | The blink view shows up to 4 thumbnail slots; Space = play/pause, Left/Right = step. |
-| Moving Object Detection | **Astrometry → Moving Object Detection...** (`Ctrl+M`) / **Astrometria → Detecção de Objetos em Movimento...** | Candidates appear as "Cand #N" markers. |
-| Track & Stack | **Astrometry → Stack Images...** (`Ctrl+T`) / **Astrometria → Empilhar Imagens...** | You type dX/dY per frame by hand. |
-| Measure an object | **Edit → Aperture Tool** (`A`) / **Editar → Ferramenta Abertura**, or the toolbar **Measure Object** button (`M`) | Elliptical PSF centroid, refraction correction, differential photometry. A Verification window opens: click "✓ Aceitar". |
+| Load the image series | **File → Import Images...** (`Ctrl+L`) / **Arquivo → Importar Imagens...** | Also opens SER, XISF, TIFF/PNG, DSLR RAW, NASA PDS and archives (ZIP, TAR, 7Z, RAR). In 1.1.0 and earlier `Ctrl+L` was also given to **Utilities → Light Curve…** and could do nothing (use the menu or the toolbar there); version 1.2.0 moves Light Curve to `Ctrl+Shift+L`. |
+| Dark / flat calibration | **File → Use Dark Frame for Calibration… / Use Flat Field for Calibration… / Calibration Wizard…** (PT **Arquivo → Usar Dark de Calibração / Usar Flat de Calibração / Assistente de Calibração…**) | Masters can be built in the Calibration dock ("Build Master…"). Calibration is applied inside Run Data Reduction. |
+| Data Reduction | **Astrometry Tools → Run Data Reduction...** (`Ctrl+A`) / **Ferramentas de Astrometria → Executar Redução de Dados...** | The plate solution comes from **astrometry.net** (online, free API key) or **ASTAP** (offline). Images that already have a WCS (sky-coordinate solution) in the header are skipped. |
+| Reference stars and known objects | **Utilities → Show Known Objects** (`Ctrl+K`) / **Utilitários → Mostrar Objetos Conhecidos** | Reference stars: UCAC4 or Gaia DR3 via VizieR (online) or a local FITS table. Known objects: IMCCE SkyBoT online, with MPCORB.DAT as the offline fallback. |
+| Blink | **Utilities → Begin Blink Mode** (`Ctrl+B`) / **Utilitários → Ativar Modo de Piscagem**; stop with `Ctrl+F9` | The blink view shows up to 4 thumbnail slots; Space = play/pause, Left/Right = step. |
+| Moving Object Detection | **Astrometry Tools → Detect Moving Objects...** (`Ctrl+M`) / **Ferramentas de Astrometria → Detectar Objetos em Movimento...** | Candidates appear as "Cand #N" markers. |
+| Track & Stack | **Astrometry Tools → Stack Images...** (`Ctrl+T`) / **Ferramentas de Astrometria → Empilhar Imagens...** | You type dX/dY per frame by hand. |
+| Measure an object | **Edit → Aperture Tool** (`A`) / **Editar → Ferramenta Abertura**, or the toolbar **Measure Object** button (`M`) | Elliptical PSF centroid, refraction correction when the position is not already from a catalog plate solution, differential photometry. A Verification window opens: click "✓ Aceitar". |
 | MPC report | **File → View ADES Report File** / **Arquivo → Ver Arquivo de Relatório ADES** | **Only ADES 2022 (XML and PSV).** There is **no MPC 80-column (MPC1992) output.** Submission by HTTP to the MPC, by e-mail, or to a teacher. |
-| MPCOrb | **Internet → Download MPCOrb** / **Update MPCOrb** (PT **Internet → Baixar MPCOrb** / **Atualizar MPCOrb**) | Used only as an offline fallback when SkyBoT can't be reached. |
+| MPCOrb | **Internet → Download MPCOrb Database** / **Update MPCOrb Database** (PT **Internet → Baixar Banco MPCOrb** / **Atualizar Banco MPCOrb**) | Used only as an offline fallback when SkyBoT can't be reached. |
 | Local catalog folders (USNO-A2, UCAC-2/3, CMC-14) | **Settings → Legacy** / **Configurações → Legado** | Kept for compatibility only. **The pipeline never reads them.** Use VizieR or a local FITS BINTABLE catalog (Connections tab). |
 
 > ⚠️ **Watch out:** some labels stay in Portuguese even when the interface is in English (for
-> example "Fluxo automático", "✓ Aceitar", "Fechar Imagens"). This is how the app is today, not
+> example "Fluxo automático", "✓ Aceitar"). This is how the app is today, not
 > a problem on your side. [Menu-Reference](https://github.com/petrinhu/astrofind/wiki/Menu-Reference) lists them.
 
 🇧🇷 **Português**
@@ -183,20 +186,20 @@ depois o rótulo em inglês). A última coluna diz o que é **diferente**.
 | Passo que você conhece | No AstroFind (PT / EN) | O que muda |
 |---|---|---|
 | Dados do observador, código MPC, câmera | **Arquivo → Configurações...** (`Ctrl+,`) / **File → Settings...** — abas Observador, Câmera, Conexões, Detecção, Exibição, Legado | O local pode vir do cabeçalho FITS, de uma lista embutida de 84 observatórios, de coordenadas manuais ou de "Telescópio Espacial". Veja [Configurações](https://github.com/petrinhu/astrofind/wiki/Settings). |
-| Carregar a série de imagens | **Arquivo → Carregar Imagens...** (`Ctrl+L`) / **File → Load Images...** | Também abre SER, XISF, TIFF/PNG, RAW de DSLR, NASA PDS e arquivos compactados (ZIP, TAR, 7Z, RAR). O `Ctrl+L` também está em **Ferramentas → Curva de Luz…**, então a tecla pode não fazer nada: use o menu ou a barra de ferramentas. |
-| Calibração com dark / flat | **Arquivo → Carregar Dark Frame...** / **Carregar Flat Field...** / **Assistente de Calibração…** | Dá para montar masters no painel Calibração ("Construir Master…"). A calibração é aplicada dentro da Redução de Dados. |
-| Redução de Dados | **Astrometria → Redução de Dados...** (`Ctrl+A`) / **Astrometry → Data Reduction...** | A solução de placa vem do **astrometry.net** (online, chave de API gratuita) ou do **ASTAP** (offline). Imagens que já têm WCS (solução de coordenadas do céu) no cabeçalho são puladas. |
-| Estrelas de referência e objetos conhecidos | **Ferramentas → Sobreposição de Objetos Conhecidos** (`Ctrl+K`) / **Tools → Known Object Overlay** | Estrelas de referência: UCAC4 ou Gaia DR3 via VizieR (online) ou tabela FITS local. Objetos conhecidos: IMCCE SkyBoT online, com o MPCORB.DAT como reserva offline. |
-| Blink (piscar) | **Ferramentas → Piscar Imagens** (`Ctrl+B`) / **Tools → Blink Images**; parar com `Ctrl+F9` | A visão de piscar mostra até 4 miniaturas; Espaço = tocar/pausar, Esquerda/Direita = avançar/voltar. |
-| Detecção de objetos em movimento | **Astrometria → Detecção de Objetos em Movimento...** (`Ctrl+M`) | Os candidatos aparecem como marcadores "Cand #N". |
-| Track & Stack | **Astrometria → Empilhar Imagens...** (`Ctrl+T`) / **Astrometry → Stack Images...** | Você digita dX/dY por quadro à mão. |
-| Medir um objeto | **Editar → Ferramenta Abertura** (`A`) / **Edit → Aperture Tool**, ou o botão de medir da barra de ferramentas (tecla `M`) | Centroide por PSF elíptica, correção de refração, fotometria diferencial. Abre a janela Verificação: clique em "✓ Aceitar". |
+| Carregar a série de imagens | **Arquivo → Importar Imagens...** (`Ctrl+L`) / **File → Import Images...** | Também abre SER, XISF, TIFF/PNG, RAW de DSLR, NASA PDS e arquivos compactados (ZIP, TAR, 7Z, RAR). Na 1.1.0 e anteriores o `Ctrl+L` também estava em **Utilitários → Curva de Luz…** e podia não fazer nada (lá, use o menu ou a barra de ferramentas); a versão 1.2.0 passa a Curva de Luz para `Ctrl+Shift+L`. |
+| Calibração com dark / flat | **Arquivo → Usar Dark de Calibração...** / **Usar Flat de Calibração...** / **Assistente de Calibração…** | Dá para montar masters no painel Calibração ("Construir Master…"). A calibração é aplicada dentro da Execução da Redução de Dados. |
+| Redução de Dados | **Ferramentas de Astrometria → Executar Redução de Dados...** (`Ctrl+A`) / **Astrometry Tools → Run Data Reduction...** | A solução de placa vem do **astrometry.net** (online, chave de API gratuita) ou do **ASTAP** (offline). Imagens que já têm WCS (solução de coordenadas do céu) no cabeçalho são puladas. |
+| Estrelas de referência e objetos conhecidos | **Utilitários → Mostrar Objetos Conhecidos** (`Ctrl+K`) / **Utilities → Show Known Objects** | Estrelas de referência: UCAC4 ou Gaia DR3 via VizieR (online) ou tabela FITS local. Objetos conhecidos: IMCCE SkyBoT online, com o MPCORB.DAT como reserva offline. |
+| Blink (piscar) | **Utilitários → Ativar Modo de Piscagem** (`Ctrl+B`) / **Utilities → Begin Blink Mode**; parar com `Ctrl+F9` | A visão de piscar mostra até 4 miniaturas; Espaço = tocar/pausar, Esquerda/Direita = avançar/voltar. |
+| Detecção de objetos em movimento | **Ferramentas de Astrometria → Detectar Objetos em Movimento...** (`Ctrl+M`) | Os candidatos aparecem como marcadores "Cand #N". |
+| Track & Stack | **Ferramentas de Astrometria → Empilhar Imagens...** (`Ctrl+T`) / **Astrometry Tools → Stack Images...** | Você digita dX/dY por quadro à mão. |
+| Medir um objeto | **Editar → Ferramenta Abertura** (`A`) / **Edit → Aperture Tool**, ou o botão de medir da barra de ferramentas (tecla `M`) | Centroide por PSF elíptica, correção de refração quando a posição ainda não vem de uma solução de plate-solve por catálogo, fotometria diferencial. Abre a janela Verificação: clique em "✓ Aceitar". |
 | Relatório para o MPC | **Arquivo → Ver Arquivo de Relatório ADES** / **File → View ADES Report File** | **Só ADES 2022 (XML e PSV).** **Não existe saída no formato MPC de 80 colunas (MPC1992).** Envio por HTTP ao MPC, por e-mail ou para o professor. |
-| MPCOrb | **Internet → Baixar MPCOrb** / **Atualizar MPCOrb** | Usado só como reserva offline quando o SkyBoT não responde. |
+| MPCOrb | **Internet → Baixar Banco MPCOrb** / **Atualizar Banco MPCOrb** | Usado só como reserva offline quando o SkyBoT não responde. |
 | Pastas de catálogos locais (USNO-A2, UCAC-2/3, CMC-14) | **Configurações → Legado** / **Settings → Legacy** | Mantidas só por compatibilidade. **O processamento nunca as lê.** Use o VizieR ou um catálogo local FITS BINTABLE (aba Conexões). |
 
 > ⚠️ **Atenção:** alguns rótulos ficam em português mesmo com a interface em inglês (por
-> exemplo "Fluxo automático", "✓ Aceitar", "Fechar Imagens"). O programa é assim hoje; não é
+> exemplo "Fluxo automático", "✓ Aceitar"). O programa é assim hoje; não é
 > problema do seu lado. A [Referência de Menus](https://github.com/petrinhu/astrofind/wiki/Menu-Reference) lista esses casos.
 
 ---
@@ -239,12 +242,110 @@ depois o rótulo em inglês). A última coluna diz o que é **diferente**.
 
 ---
 
+## What's new in 1.2.2 / Novidades da 1.2.2
+
+🇬🇧 Version 1.2.2 (2026-09-25) only fixes the **CachyOS** package. It was compiled for the
+processor of the machine that built it, so on a computer with an older or different processor
+AstroFind could close at start with "Illegal instruction". It is now compiled for every x86-64
+processor, like the Arch package. The program is otherwise the same as 1.2.0 and 1.2.1: on other
+distributions you do not need to update.
+
+🇧🇷 A versão 1.2.2 (2026-09-25) só corrige o pacote do **CachyOS**. Ele era compilado para o
+processador da máquina que o gerou, então num computador com processador mais antigo ou
+diferente o AstroFind podia fechar ao abrir com "Illegal instruction" (instrução ilegal). Agora
+ele é compilado para qualquer processador x86-64, como o pacote do Arch. De resto o programa é o
+mesmo da 1.2.0 e da 1.2.1: nas outras distribuições não precisa atualizar.
+
+---
+
+## What's new in 1.2.1 / Novidades da 1.2.1
+
+🇬🇧 Version 1.2.1 (2026-09-25) only fixes the installers for **Ubuntu 24.04** (and Mint 22,
+Pop!_OS 24.04, Zorin OS 18) and **Debian 13**. GitHub changes `~` into `.` in download names,
+so in 1.2.0 the universal installer could not find the `.deb` files and stopped with a
+download error. The program itself is the same as 1.2.0: if 1.2.0 already runs on your
+computer, you do not need to update.
+
+🇧🇷 A versão 1.2.1 (2026-09-25) só corrige os instaladores do **Ubuntu 24.04** (e Mint 22,
+Pop!_OS 24.04, Zorin OS 18) e do **Debian 13**. O GitHub troca `~` por `.` nos nomes dos
+downloads, então na 1.2.0 o instalador universal não achava os arquivos `.deb` e parava com
+erro de download. O programa em si é o mesmo da 1.2.0: se a 1.2.0 já funciona no seu
+computador, não precisa atualizar.
+
+---
+
+## What's new in 1.2.0 / Novidades da 1.2.0
+
+🇬🇧 **English**
+
+Version 1.2.0 was released on 2026-09-25. It fixes the problems found in a full code audit of
+1.1.0; most of them affect the numbers you send to the MPC, so updating is recommended.
+
+- **More accurate positions.** Refraction is no longer added a second time to positions from a
+  plate solution (the error was up to ~1.7′ at 30° altitude). Images whose WCS header has pole
+  cards (LONPOLE/LATPOLE) are read correctly, and the catalog overlay is no longer misplaced on
+  southern fields with the CAR/MER/GLS/AIT projections.
+- **Better offline ephemeris.** Positions computed from MPCORB agree with JPL Horizons to under
+  1′ (they could be off by 6′ to 49′).
+- **Correct observation time.** Fractions of a second in the image time are kept. ΔT is no
+  longer added to the report time, so `obsTime` is real UTC again. "Time Offset:" is no longer
+  filled in automatically (an old value is reset to 0 once, with a note in the log).
+- **Clearer Settings.** Pixel scale is in ″/px, "Minimum FWHM:" in ″ and "Time Precision:" in
+  decimals of a second (the old labels said °/px, px and h).
+- **Keyboard shortcuts work.** `Ctrl+L` is only Import Images (Light Curve is now
+  `Ctrl+Shift+L`), and `Ctrl+Shift+T` toggles the theme.
+- **Safer file loading.** Damaged or hostile files (FITS, SER, XISF, PNG/TIFF, TAR archives)
+  are refused with a message instead of freezing or crashing the program.
+- **AstroFind's own menu wording.** Menu texts that had been copied from Astrometrica were
+  rewritten; shortcuts and behaviour are unchanged.
+- **Ready-made packages** for Fedora, Rocky/RHEL 9, openSUSE, Ubuntu 24.04 (and Mint 22,
+  Pop!_OS 24.04, Zorin OS 18), Debian 13, Arch/Manjaro and CachyOS, plus an **AppImage** for Debian 12
+  and other distributions (see [Installation](https://github.com/petrinhu/astrofind/wiki/Installation)).
+  A list of all components (SBOM) is now generated automatically, and the packages include
+  the full license texts.
+
+Full details: [`CHANGELOG.md`](https://github.com/petrinhu/astrofind/blob/main/CHANGELOG.md).
+
+🇧🇷 **Português**
+
+A versão 1.2.0 saiu em 2026-09-25. Ela corrige os problemas achados numa auditoria completa do
+código da 1.1.0; a maioria afeta os números que você envia ao MPC, por isso vale atualizar.
+
+- **Posições mais precisas.** A refração não é mais somada uma segunda vez às posições vindas
+  de uma solução de placa (o erro chegava a ~1,7′ a 30° de altura). Imagens cujo cabeçalho WCS
+  tem cartões de polo (LONPOLE/LATPOLE) são lidas corretamente, e a sobreposição do catálogo
+  não sai mais do lugar em campos do hemisfério sul com as projeções CAR/MER/GLS/AIT.
+- **Efeméride offline melhor.** As posições calculadas a partir do MPCORB concordam com o JPL
+  Horizons em menos de 1′ (podiam errar de 6′ a 49′).
+- **Horário da observação correto.** As frações de segundo do horário da imagem são mantidas.
+  O ΔT não é mais somado ao horário do relatório, então o `obsTime` volta a ser UTC de verdade.
+  O "Deslocamento de tempo:" não é mais preenchido sozinho (um valor antigo é zerado uma vez,
+  com um aviso no registro).
+- **Configurações mais claras.** A escala de pixel está em ″/px, o "FWHM mínimo:" em ″ e a
+  "Precisão de tempo:" em casas decimais do segundo (os rótulos antigos diziam °/px, px e h).
+- **Atalhos de teclado funcionam.** O `Ctrl+L` é só Importar Imagens (a Curva de Luz agora é
+  `Ctrl+Shift+L`), e o `Ctrl+Shift+T` alterna o tema.
+- **Abertura de arquivos mais segura.** Arquivos danificados ou maliciosos (FITS, SER, XISF,
+  PNG/TIFF, arquivos TAR) são recusados com uma mensagem, em vez de travar ou fechar o programa.
+- **Textos de menu próprios do AstroFind.** Os textos de menu que tinham sido copiados do
+  Astrometrica foram reescritos; atalhos e comportamento não mudaram.
+- **Pacotes prontos** para Fedora, Rocky/RHEL 9, openSUSE, Ubuntu 24.04 (e Mint 22,
+  Pop!_OS 24.04, Zorin OS 18), Debian 13, Arch/Manjaro e CachyOS, mais um **AppImage** para o Debian 12
+  e as outras distribuições (veja [Instalação](https://github.com/petrinhu/astrofind/wiki/Installation)).
+  Uma lista de todos os componentes (SBOM) agora é gerada automaticamente, e os pacotes
+  incluem os textos completos das licenças.
+
+Detalhes completos: [`CHANGELOG.md`](https://github.com/petrinhu/astrofind/blob/main/CHANGELOG.md).
+
+---
+
 ## What's new in 1.1.0 / Novidades da 1.1.0
 
 🇬🇧 **English**
 
-Version 1.1.0 was released on 2026-09-24. The previous tag was 0.9.0, which was already as
-mature as a "1.0"; this release adds new features on top of it, so it is numbered 1.1.0.
+Version 1.1.0 was tagged on 2026-09-24 but never published as a release; its changes ship in
+1.2.0. The previous tag was 0.9.0, which was already as mature as a "1.0"; 1.1.0 adds new
+features on top of it, so it is numbered 1.1.0.
 
 - **DSLR RAW images** (the raw files of digital cameras: CR2, CR3, CRW, NEF, NRW, ARW, SRF, SR2,
   ORF, RW2, RAF, PEF, DNG, SRW, 3FR, ERF, KDC, MRW, X3F, IIQ, MEF, MOS, RWL), read through the
@@ -261,7 +362,7 @@ mature as a "1.0"; this release adds new features on top of it, so it is numbere
   label inside, or `.img` + a separate `.lbl`) and PDS4 (`.xml` label; if the label points to a
   FITS file, AstroFind opens that FITS).
   - Mission images rarely come with a plate solution: expect AstroFind to plate-solve them in
-    Data Reduction.
+    Run Data Reduction.
 - Internal robustness fixes from the code audit.
 
 Full details: [`CHANGELOG.md`](https://github.com/petrinhu/astrofind/blob/main/CHANGELOG.md).
@@ -269,8 +370,9 @@ File details: [File-Formats](https://github.com/petrinhu/astrofind/wiki/File-For
 
 🇧🇷 **Português**
 
-A versão 1.1.0 saiu em 2026-09-24. A tag anterior era a 0.9.0, que já tinha maturidade de "1.0";
-esta versão acrescenta funcionalidades sobre ela, por isso recebeu o número 1.1.0.
+A versão 1.1.0 recebeu a tag em 2026-09-24, mas nunca foi publicada como release; as mudanças
+dela saem na 1.2.0. A tag anterior era a 0.9.0, que já tinha maturidade de "1.0"; a 1.1.0
+acrescenta funcionalidades sobre ela, por isso recebeu o número 1.1.0.
 
 - **Imagens RAW de DSLR** (os arquivos brutos de câmeras digitais: CR2, CR3, CRW, NEF, NRW, ARW,
   SRF, SR2, ORF, RW2, RAF, PEF, DNG, SRW, 3FR, ERF, KDC, MRW, X3F, IIQ, MEF, MOS, RWL), lidas pela

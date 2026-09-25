@@ -370,13 +370,13 @@ magenta.
 Showing several images of the same field one after the other, in the same place on the screen,
 so that anything that moves (an asteroid) jumps while the stars stay still. The name comes from
 the "blink comparator" instrument, used for example to discover Pluto in 1930. In AstroFind:
-**Tools → Blink Images** (`Ctrl+B`).
+**Utilities → Begin Blink Mode** (`Ctrl+B`).
 
 🇧🇷 **Português**
 Mostrar várias imagens do mesmo campo uma depois da outra, no mesmo lugar da tela, para que
 qualquer coisa que se mova (um asteroide) pule enquanto as estrelas ficam paradas. O nome vem do
 instrumento "comparador de piscar" (blink comparator), usado por exemplo na descoberta de Plutão
-em 1930. No AstroFind: **Ferramentas → Piscar Imagens** (`Ctrl+B`).
+em 1930. No AstroFind: **Utilitários → Ativar Modo de Piscagem** (`Ctrl+B`).
 
 ---
 
@@ -516,13 +516,13 @@ medido com um **dark frame** e subtraído.
 🇬🇧 **English**
 An exposure taken with the telescope covered, with the same exposure time and temperature as the
 images. It records dark current, bias and hot pixels, which AstroFind subtracts. Load it with
-**File → Load Dark Frame…**. It must be a FITS file with the same size as the images; otherwise
+**File → Use Dark Frame for Calibration…**. It must be a FITS file with the same size as the images; otherwise
 the log says "Image …: dark frame size mismatch — skipped".
 
 🇧🇷 **Português**
 Uma exposição feita com o telescópio tampado, com o mesmo tempo de exposição e temperatura das
 imagens. Ela registra a corrente de escuro, o bias e os hot pixels, que o AstroFind subtrai.
-Carregue em **Arquivo → Carregar Dark Frame…**. Precisa ser um arquivo FITS com o mesmo tamanho
+Carregue em **Arquivo → Usar Dark de Calibração…**. Precisa ser um arquivo FITS com o mesmo tamanho
 das imagens; senão o log diz "Imagem …: tamanho do dark frame incompatível — ignorado".
 
 ---
@@ -558,12 +558,19 @@ See / Veja *RA / Dec*.
 🇬🇧 **English**
 TT (Terrestrial Time) is a smooth time scale used for calculations; UTC follows the Earth's
 slightly irregular rotation. ΔT is the difference TT − UTC, about 68–69 seconds today. AstroFind
-has it in **Settings → Camera** ("ΔT (TT − UTC):", default 68.0 s).
+has it in **Settings → Camera** ("ΔT (TT − UTC):", default 68.0 s). It is used **only** to
+compute known-asteroid positions from the offline MPCORB file (orbits are given in TT). Image
+times and the report time (`obsTime`) stay in UTC; ΔT is not added to them. (Version 1.1.0 and
+earlier wrongly added ΔT to the image times; see [Settings](https://github.com/petrinhu/astrofind/wiki/Settings).)
 
 🇧🇷 **Português**
 O TT (Tempo Terrestre) é uma escala de tempo uniforme usada nos cálculos; o UTC acompanha a
 rotação um pouco irregular da Terra. O ΔT é a diferença TT − UTC, cerca de 68–69 segundos hoje. O
-AstroFind tem esse valor em **Configurações → Câmera** ("ΔT (TT − UTC):", padrão 68,0 s).
+AstroFind tem esse valor em **Configurações → Câmera** ("ΔT (TT − UTC):", padrão 68,0 s). Ele é
+usado **só** para calcular a posição de asteroides conhecidos pelo arquivo offline MPCORB (as
+órbitas são dadas em TT). Os horários das imagens e do relatório (`obsTime`) ficam em UTC; o ΔT
+não é somado a eles. (A versão 1.1.0 e anteriores somavam o ΔT aos horários das imagens, o que
+era um erro; veja [Settings](https://github.com/petrinhu/astrofind/wiki/Settings).)
 
 ---
 
@@ -623,12 +630,12 @@ gerenciador de pacotes e seus nomes de pacote, por isso os comandos de instalaç
 🇬🇧 **English**
 A panel attached to the side or bottom of the main window that you can move, hide or show.
 AstroFind's docks are Workflow, Calibration, Images, Log, Observations and Image Catalog. Show
-them again with the **Windows → View …** items.
+them again with the **Window → View …** items.
 
 🇧🇷 **Português**
 Um painel preso na lateral ou embaixo da janela principal, que você pode mover, esconder ou
 mostrar. Os painéis do AstroFind são Fluxo de Trabalho, Calibração, Imagens, Registro (Log),
-Observações e Catálogo de Imagem. Mostre de novo pelos itens **Janelas → Exibir …**.
+Observações e Catálogo de Imagem. Mostre de novo pelos itens **Janela → Exibir …**.
 
 ---
 
@@ -639,12 +646,12 @@ Observações e Catálogo de Imagem. Mostre de novo pelos itens **Janelas → Ex
 🇬🇧 **English**
 The path the Sun seems to follow across the sky during the year. The planets and most asteroids
 orbit close to this plane, so fields near the ecliptic have more asteroids. AstroFind can draw it
-with **Tools → Ecliptic / Galactic Overlay** (`Ctrl+E`).
+with **Utilities → Ecliptic / Galactic Overlay** (`Ctrl+E`).
 
 🇧🇷 **Português**
 O caminho que o Sol parece fazer no céu ao longo do ano. Os planetas e a maioria dos asteroides
 orbitam perto desse plano, então campos perto da eclíptica têm mais asteroides. O AstroFind pode
-desenhá-la com **Ferramentas → Sobreposição Eclíptica / Galáctica** (`Ctrl+E`).
+desenhá-la com **Utilitários → Sobreposição Eclíptica / Galáctica** (`Ctrl+E`).
 
 ---
 
@@ -735,14 +742,14 @@ Extensões: `.fits`, `.fit`, `.fts`.
 🇬🇧 **English**
 A calibration exposure of an evenly lit target (twilight sky or a light panel). It measures and
 corrects differences in pixel sensitivity, vignetting (darker image corners) and dust shadows.
-AstroFind divides the images by it. Load it with **File → Load Flat Field…** (FITS, same size as
+AstroFind divides the images by it. Load it with **File → Use Flat Field for Calibration…** (FITS, same size as
 the images).
 
 🇧🇷 **Português**
 Uma exposição de calibração de um alvo iluminado por igual (céu do crepúsculo ou painel de luz).
 Ela mede e corrige diferenças de sensibilidade entre pixels, vinhetagem (cantos mais escuros) e
-sombras de poeira. O AstroFind divide as imagens por ela. Carregue em **Arquivo → Carregar Flat
-Field…** (FITS, mesmo tamanho das imagens).
+sombras de poeira. O AstroFind divide as imagens por ela. Carregue em **Arquivo → Usar Flat de
+Calibração…** (FITS, mesmo tamanho das imagens).
 
 ---
 
@@ -787,12 +794,12 @@ banda G do próprio Gaia. Um dos dois catálogos de referência do AstroFind ("G
 
 🇬🇧 **English**
 The band of the Milky Way on the sky. It is crowded with stars and dust, which dims objects
-behind it (high extinction). With **Tools → Ecliptic / Galactic Overlay** on, AstroFind shows the
+behind it (high extinction). With **Utilities → Ecliptic / Galactic Overlay** on, AstroFind shows the
 badge "⚠  Plano galáctico — alta extinção interestelar" when the field is within 15° of it.
 
 🇧🇷 **Português**
 A faixa da Via Láctea no céu. Ela tem muitas estrelas e poeira, que enfraquece os objetos atrás
-dela (alta extinção). Com **Ferramentas → Sobreposição Eclíptica / Galáctica** ligada, o AstroFind
+dela (alta extinção). Com **Utilitários → Sobreposição Eclíptica / Galáctica** ligada, o AstroFind
 mostra o aviso "⚠  Plano galáctico — alta extinção interestelar" quando o campo está a menos de
 15° dele.
 
@@ -822,11 +829,11 @@ avisa "Localização não configurada". O resultado de **Consultar Horizons…**
 
 🇬🇧 **English**
 A plot of how much of a star's light falls inside apertures of growing radius. It helps choose
-the best aperture size. In AstroFind: **Tools → Growth Curve…** (`Ctrl+Shift+G`).
+the best aperture size. In AstroFind: **Utilities → Growth Curve…** (`Ctrl+Shift+G`).
 
 🇧🇷 **Português**
 Um gráfico de quanta luz de uma estrela cai dentro de aberturas com raio crescente. Ajuda a
-escolher o melhor tamanho de abertura. No AstroFind: **Ferramentas → Curva de Crescimento…**
+escolher o melhor tamanho de abertura. No AstroFind: **Utilitários → Curva de Crescimento…**
 (`Ctrl+Shift+G`).
 
 ---
@@ -854,12 +861,12 @@ na janela da imagem.
 
 🇬🇧 **English**
 The text part of a FITS file with keywords such as `DATE-OBS`, `EXPTIME`, `FILTER`, `TELESCOP`.
-AstroFind reads many settings from it automatically. View it with **Images → Display Header…**.
+AstroFind reads many settings from it automatically. View it with **Image Tools → View FITS Header…**.
 
 🇧🇷 **Português**
 A parte de texto de um arquivo FITS, com palavras-chave como `DATE-OBS`, `EXPTIME`, `FILTER`,
-`TELESCOP`. O AstroFind lê muitas configurações dele automaticamente. Veja com **Imagens → Exibir
-Cabeçalho…**.
+`TELESCOP`. O AstroFind lê muitas configurações dele automaticamente. Veja com **Ferramentas de Imagem → Ver
+Cabeçalho FITS…**.
 
 ---
 
@@ -948,14 +955,14 @@ catálogo correspondida — usando magnitude instrumental").
 🇬🇧 **English**
 A continuous count of days used by astronomers, without months or leap years. JD counts days from
 noon of 1 January 4713 BC; MJD = JD − 2400000.5. J2000.0, a common reference epoch, is JD
-2451545.0. AstroFind uses the JD of mid-exposure; you can edit it in **Images → Edit Image
-Parameters…** ("Julian Date:").
+2451545.0. AstroFind uses the JD of mid-exposure; you can edit it in **Image Tools → Edit Image
+Settings…** ("Julian Date:").
 
 🇧🇷 **Português**
 Uma contagem contínua de dias usada por astrônomos, sem meses nem anos bissextos. O JD conta dias
 a partir do meio-dia de 1º de janeiro de 4713 a.C.; MJD = JD − 2400000,5. J2000.0, uma época de
 referência comum, é o JD 2451545,0. O AstroFind usa o JD do meio da exposição; você pode editá-lo
-em **Imagens → Editar Parâmetros da Imagem…** ("Data Juliana:").
+em **Ferramentas de Imagem → Editar Configurações da Imagem…** ("Data Juliana:").
 
 ---
 
@@ -965,13 +972,13 @@ em **Imagens → Editar Parâmetros da Imagem…** ("Data Juliana:").
 
 🇬🇧 **English**
 AstroFind's feature that marks already-catalogued asteroids, comets and planets predicted to be in
-your image: **Tools → Known Object Overlay** (`Ctrl+K`). It asks the IMCCE SkyBoT service, or uses
+your image: **Utilities → Show Known Objects** (`Ctrl+K`). It asks the IMCCE SkyBoT service, or uses
 MPCORB.DAT when SkyBoT cannot be reached. Asteroids are green circles, planets light blue, comets
 orange.
 
 🇧🇷 **Português**
 O recurso do AstroFind que marca asteroides, cometas e planetas já catalogados que deveriam estar
-na sua imagem: **Ferramentas → Sobreposição de Objetos Conhecidos** (`Ctrl+K`). Ele consulta o
+na sua imagem: **Utilitários → Mostrar Objetos Conhecidos** (`Ctrl+K`). Ele consulta o
 serviço SkyBoT do IMCCE, ou usa o MPCORB.DAT quando o SkyBoT não responde. Asteroides são
 círculos verdes, planetas azul-claro, cometas laranja.
 
@@ -1017,12 +1024,13 @@ arquivos RAW são recusados com "DSLR RAW support is not available in this build
 
 🇬🇧 **English**
 A plot of an object's brightness over time. It can show an asteroid's rotation. In AstroFind:
-**Tools → Light Curve…** (its `Ctrl+L` shortcut clashes with Load Images, so use the menu).
+**Utilities → Light Curve…** (`Ctrl+Shift+L`; in 1.1.0 and earlier its `Ctrl+L` clashed with Import
+Images, so use the menu there).
 
 🇧🇷 **Português**
 Um gráfico do brilho de um objeto ao longo do tempo. Pode mostrar a rotação de um asteroide. No
-AstroFind: **Ferramentas → Curva de Luz…** (o atalho `Ctrl+L` conflita com Carregar Imagens,
-então use o menu).
+AstroFind: **Utilitários → Curva de Luz…** (`Ctrl+Shift+L`; na 1.1.0 e anteriores o atalho
+`Ctrl+L` conflitava com Importar Imagens, então lá use o menu).
 
 ---
 
@@ -1033,12 +1041,12 @@ então use o menu).
 🇬🇧 **English**
 A recipe that turns each brightness value into a colour, used to show grey data in "false
 colour" (Hot, Cool, Viridis) so faint detail is easier to see. It changes only the display. In
-AstroFind: "Cor falsa (LUT):" in **Images → Background and Range…**.
+AstroFind: "Cor falsa (LUT):" in **Image Tools → Adjust Black Point and Contrast…**.
 
 🇧🇷 **Português**
 Uma receita que transforma cada valor de brilho numa cor, usada para mostrar dados cinza em "cor
 falsa" (Quente, Frio, Viridis) e facilitar ver detalhes fracos. Muda só a visualização. No
-AstroFind: "Cor falsa (LUT):" em **Imagens → Fundo e Intervalo…**.
+AstroFind: "Cor falsa (LUT):" em **Ferramentas de Imagem → Ajustar Ponto Preto e Contraste…**.
 
 ---
 
@@ -1080,12 +1088,12 @@ mediana), o que reduz o ruído aleatório e remove impactos de raios cósmicos. 
 
 🇬🇧 **English**
 AstroFind's automatic search for objects that move steadily across the images:
-**Astrometry → Moving Object Detection…** (`Ctrl+M`). Candidates are marked "Cand #N". By default
+**Astrometry Tools → Detect Moving Objects…** (`Ctrl+M`). Candidates are marked "Cand #N". By default
 an object must appear in at least 3 images.
 
 🇧🇷 **Português**
 A busca automática do AstroFind por objetos que andam de forma regular pelas imagens:
-**Astrometria → Detecção de Objetos em Movimento…** (`Ctrl+M`). Os candidatos são marcados
+**Ferramentas de Astrometria → Detectar Objetos em Movimento…** (`Ctrl+M`). Os candidatos são marcados
 "Cand #N". Por padrão, um objeto precisa aparecer em pelo menos 3 imagens.
 
 ---
@@ -1112,13 +1120,13 @@ Harvard & Smithsonian, que reúne observações de asteroides e cometas do mundo
 
 🇬🇧 **English**
 The MPC's file with the orbits of all known asteroids. It is large (AstroFind says about 200 MB).
-Download it with **Internet → Download MPCOrb** and update it with **Internet → Update MPCOrb**.
+Download it with **Internet → Download MPCOrb Database** and update it with **Internet → Update MPCOrb Database**.
 AstroFind uses it to find known objects offline when SkyBoT cannot be reached.
 
 🇧🇷 **Português**
 O arquivo do MPC com as órbitas de todos os asteroides conhecidos. Ele é grande (o AstroFind diz
-cerca de 200 MB). Baixe com **Internet → Baixar MPCOrb** e atualize com **Internet → Atualizar
-MPCOrb**. O AstroFind o usa para achar objetos conhecidos offline quando o SkyBoT não responde.
+cerca de 200 MB). Baixe com **Internet → Baixar Banco MPCOrb** e atualize com **Internet → Atualizar
+Banco MPCOrb**. O AstroFind o usa para achar objetos conhecidos offline quando o SkyBoT não responde.
 
 ---
 
@@ -1199,14 +1207,15 @@ See / Veja *Plate scale*.
 🇬🇧 **English**
 How much sky one pixel covers, usually in arcseconds per pixel. It depends on the focal length
 and the pixel size. AstroFind gets it from the plate solution or the header. In
-**Settings → Camera** the field says "°/px", but AstroFind uses the value as **arcsec/px**; leave
-it at 0 ("Auto") unless you know it.
+**Settings → Camera** the field is in **″/px** (arcsec per pixel, without binning); leave it at 0
+("Auto") unless you know it. (In 1.1.0 and earlier the field was wrongly labelled "°/px".)
 
 🇧🇷 **Português**
 Quanto céu um pixel cobre, normalmente em segundos de arco por pixel. Depende da distância focal e
 do tamanho do pixel. O AstroFind obtém esse valor da solução de placa ou do cabeçalho. Em
-**Configurações → Câmera** o campo diz "°/px", mas o AstroFind usa o valor como **arcsec/px**;
-deixe em 0 ("Automático"), a menos que você saiba o valor.
+**Configurações → Câmera** o campo é em **″/px** (segundos de arco por pixel, sem binning); deixe
+em 0 ("Automático"), a menos que você saiba o valor. (Na 1.1.0 e anteriores o campo tinha o
+rótulo errado "°/px".)
 
 ---
 
@@ -1216,13 +1225,13 @@ deixe em 0 ("Automático"), a menos que você saiba o valor.
 
 🇬🇧 **English**
 Working out, from the star pattern alone, exactly which part of the sky an image shows: centre,
-rotation and scale. The result is the **WCS**. AstroFind does it inside **Astrometry → Data
+rotation and scale. The result is the **WCS**. AstroFind does it inside **Astrometry Tools → Run Data
 Reduction…** (`Ctrl+A`), online with astrometry.net or offline with ASTAP.
 
 🇧🇷 **Português**
 Descobrir, só pelo padrão das estrelas, exatamente qual parte do céu uma imagem mostra: centro,
-rotação e escala. O resultado é o **WCS**. O AstroFind faz isso dentro de **Astrometria → Redução
-de Dados…** (`Ctrl+A`), online com o astrometry.net ou offline com o ASTAP.
+rotação e escala. O resultado é o **WCS**. O AstroFind faz isso dentro de **Ferramentas de Astrometria → Executar
+Redução de Dados…** (`Ctrl+A`), online com o astrometry.net ou offline com o ASTAP.
 
 ---
 
@@ -1365,14 +1374,27 @@ compilado com LibRaw.
 🇬🇧 **English**
 The bending of starlight by the atmosphere, which lifts objects slightly. It is zero straight
 overhead, about 1 arcminute at 45° altitude, and about 34 arcminutes at the horizon. AstroFind
-corrects measured positions of ground-based images (Bennett formula) and skips the correction for
-space telescopes and below 1° altitude.
+skips the correction for space telescopes, below 1° altitude, and (AUD-CORR-7) for **any position
+already derived from a catalog plate solution** (`astrometry.net`/ASTAP against Gaia/UCAC4/2MASS):
+that fit is refracted along with its reference stars, so it already absorbs the mean refraction,
+and correcting it again would double it (up to ~1.7′ at 30° altitude). In practice this means the
+Bennett formula does not run on today's typical measured position, since those come from a plate
+solution; it would only apply to a ground-based position obtained some other way (e.g. raw
+pointing/mount coordinates). *In version 1.1.0 and earlier, Bennett refraction was applied to
+every ground-based measurement regardless of how the sky position was obtained.*
 
 🇧🇷 **Português**
 A curvatura da luz das estrelas pela atmosfera, que levanta um pouco os objetos. É zero bem acima
 da cabeça, cerca de 1 minuto de arco a 45° de altura e cerca de 34 minutos de arco no horizonte. O
-AstroFind corrige as posições medidas em imagens feitas do solo (fórmula de Bennett) e pula a
-correção para telescópios espaciais e abaixo de 1° de altura.
+AstroFind pula a correção para telescópios espaciais, abaixo de 1° de altura e (AUD-CORR-7) para
+**qualquer posição já derivada de uma solução de plate-solve por catálogo** (`astrometry.net`/ASTAP
+contra Gaia/UCAC4/2MASS): esse ajuste é refratado junto com suas estrelas de referência, então já
+absorve a refração média, e corrigi-la de novo dobraria o efeito (até ~1,7′ a 30° de altitude). Na
+prática isso significa que a fórmula de Bennett não roda sobre a posição medida típica de hoje, já
+que estas vêm de uma solução de plate-solve; ela só se aplicaria a uma posição terrestre obtida de
+outro jeito (ex.: coordenadas brutas de apontamento/montagem). *Na versão 1.1.0 e anteriores, a
+refração de Bennett era aplicada a toda medição terrestre, independente de como a posição celeste
+foi obtida.*
 
 ---
 
@@ -1383,14 +1405,14 @@ correção para telescópios espaciais e abaixo de 1° de altura.
 🇬🇧 **English**
 What is left after a comparison. (1) In astrometry: the difference between a star's measured
 position and its catalog position; AstroFind summarises these as the "WCS RMS" in the log, and
-uses that value as the position uncertainty in the report. (2) In **Tools → Compare Sessions…**:
+uses that value as the position uncertainty in the report. (2) In **Utilities → Compare Sessions…**:
 the "Residual" image, what remains after subtracting a reference image, where new or moving
 objects stand out.
 
 🇧🇷 **Português**
 O que sobra depois de uma comparação. (1) Em astrometria: a diferença entre a posição medida de
 uma estrela e a posição dela no catálogo; o AstroFind resume isso como o "WCS RMS" no log e usa
-esse valor como incerteza da posição no relatório. (2) Em **Ferramentas → Comparar Sessões…**: a
+esse valor como incerteza da posição no relatório. (2) Em **Utilitários → Comparar Sessões…**: a
 imagem "Residual", o que sobra depois de subtrair uma imagem de referência, onde objetos novos ou
 em movimento se destacam.
 
@@ -1462,7 +1484,7 @@ encerra a sessão; `Ctrl+R` e `Ctrl+W` limpam sem perguntar.
 
 🇬🇧 **English**
 An online service of the IMCCE (Paris Observatory) that lists the known solar-system objects in a
-given patch of sky at a given time. AstroFind uses it for the Known Object Overlay.
+given patch of sky at a given time. AstroFind uses it when you Show Known Objects.
 
 🇧🇷 **Português**
 Um serviço online do IMCCE (Observatório de Paris) que lista os objetos conhecidos do Sistema
@@ -1478,7 +1500,7 @@ Conhecidos.
 🇬🇧 **English**
 How strong a signal is compared with the random noise around it. Higher is more reliable; SNR 5
 or more is usually a solid detection. Stacking N images improves SNR by about √N. AstroFind's
-Moving Object Detection uses "MOD min. SNR:" (default 5).
+Detect Moving Objects uses "MOD min. SNR:" (default 5).
 
 🇧🇷 **Português**
 Quão forte um sinal é em comparação com o ruído aleatório em volta. Quanto maior, mais confiável;
@@ -1493,12 +1515,12 @@ Detecção de Objetos em Movimento do AstroFind usa "MOD SNR mín.:" (padrão 5)
 
 🇬🇧 **English**
 Combining several aligned exposures into one to raise the signal-to-noise ratio and show fainter
-objects. In AstroFind: **Images → Re-Stack Images** (aligned on the stars, or by FFT when stars are missing). See also *Track and
+objects. In AstroFind: **Image Tools → Rebuild Stack** (aligned on the stars, or by FFT when stars are missing). See also *Track and
 stack*.
 
 🇧🇷 **Português**
 Combinar várias exposições alinhadas numa só para aumentar a razão sinal-ruído e mostrar objetos
-mais fracos. No AstroFind: **Imagens → Re-empilhar Imagens** (alinhado pelas estrelas, ou por FFT quando faltam estrelas). Veja
+mais fracos. No AstroFind: **Ferramentas de Imagem → Reconstruir Empilhamento** (alinhado pelas estrelas, ou por FFT quando faltam estrelas). Veja
 também *Track and stack*.
 
 ---
@@ -1525,13 +1547,13 @@ desenha os traços como elipses laranja.
 
 🇬🇧 **English**
 The rule that maps pixel values to screen brightness. Choosing a good stretch makes faint stars
-visible. In **Images → Background and Range…** AstroFind offers "Linear", "Logarítmica", "Raiz
+visible. In **Image Tools → Adjust Black Point and Contrast…** AstroFind offers "Linear", "Logarítmica", "Raiz
 Quadrada (Sqrt)", "Asinh" and "Equalização de Histograma", plus the "⟳ Auto" button. It changes
 only the display.
 
 🇧🇷 **Português**
 A regra que transforma os valores dos pixels em brilho na tela. Um bom esticamento torna visíveis
-as estrelas fracas. Em **Imagens → Fundo e Intervalo…** o AstroFind oferece "Linear",
+as estrelas fracas. Em **Ferramentas de Imagem → Ajustar Ponto Preto e Contraste…** o AstroFind oferece "Linear",
 "Logarítmica", "Raiz Quadrada (Sqrt)", "Asinh" e "Equalização de Histograma", mais o botão
 "⟳ Auto". Muda só a visualização.
 
@@ -1560,12 +1582,12 @@ para que nenhuma estimativa de cor afete a medição.
 🇬🇧 **English**
 The difference between local clock time and UTC (for example UTC−3 in Brasília). Observation
 times must be in UTC. AstroFind's "Time Zone:" setting is stored but does **not** change image
-times; correct a wrong time in **Images → Edit Image Parameters…**. See the [FAQ](https://github.com/petrinhu/astrofind/wiki/FAQ).
+times; correct a wrong time in **Image Tools → Edit Image Settings…**. See the [FAQ](https://github.com/petrinhu/astrofind/wiki/FAQ).
 
 🇧🇷 **Português**
 A diferença entre a hora local do relógio e o UTC (por exemplo UTC−3 em Brasília). Os horários de
 observação precisam estar em UTC. A configuração "Fuso horário:" do AstroFind é guardada, mas
-**não** muda o horário das imagens; corrija um horário errado em **Imagens → Editar Parâmetros da
+**não** muda o horário das imagens; corrija um horário errado em **Ferramentas de Imagem → Editar Configurações da
 Imagem…**. Veja o [FAQ](https://github.com/petrinhu/astrofind/wiki/FAQ).
 
 ---
@@ -1577,13 +1599,13 @@ Imagem…**. Veja o [FAQ](https://github.com/petrinhu/astrofind/wiki/FAQ).
 🇬🇧 **English**
 Stacking images while shifting each one by the expected motion of a moving object, so the object
 adds up into a sharp dot while the stars smear. It reveals objects too faint for one image. In
-AstroFind: **Astrometry → Stack Images…** (`Ctrl+T`), where you type the shift per frame (dX, dY)
+AstroFind: **Astrometry Tools → Stack Images…** (`Ctrl+T`), where you type the shift per frame (dX, dY)
 in pixels.
 
 🇧🇷 **Português**
 Empilhar imagens deslocando cada uma pelo movimento esperado de um objeto, para que o objeto se
 some num ponto nítido enquanto as estrelas se espalham. Revela objetos fracos demais para uma
-imagem só. No AstroFind: **Astrometria → Empilhar Imagens…** (`Ctrl+T`), onde você digita o
+imagem só. No AstroFind: **Ferramentas de Astrometria → Empilhar Imagens…** (`Ctrl+T`), onde você digita o
 deslocamento por quadro (dX, dY) em pixels.
 
 ---
@@ -1594,7 +1616,7 @@ deslocamento por quadro (dX, dY) em pixels.
 
 🇬🇧 **English**
 A short series of positions of one object from a single night, consistent with steady motion.
-It is the basic unit the MPC links into orbits. AstroFind's Moving Object Detection builds such
+It is the basic unit the MPC links into orbits. AstroFind's Detect Moving Objects builds such
 tracks across the images; in the ADES report an unidentified object gets a temporary name
 (`trkSub`, "UNKN" by default).
 

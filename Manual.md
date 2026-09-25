@@ -1,13 +1,13 @@
 # User Manual / Manual do Usuário
 
-🇬🇧 **Who this page is for.** This is the complete manual for AstroFind 1.1.0. It follows the
+🇬🇧 **Who this page is for.** This is the complete manual for AstroFind 1.2.2. It follows the
 real path an observer takes: **plan → load → calibrate → reduce → find → measure → report →
 submit**. It is written for first-time reporters as well as experienced Astrometrica/MPC
 observers: each section has a level badge (🟢 Beginner, 🟡 Intermediate, 🔴 Advanced), so you
 can skip what you already know. For the fastest path see [Quick-Start](https://github.com/petrinhu/astrofind/wiki/Quick-Start); for every button in
 detail see [Tutorial](https://github.com/petrinhu/astrofind/wiki/Tutorial) and [Menu-Reference](https://github.com/petrinhu/astrofind/wiki/Menu-Reference); for words you don't know see [Glossary](https://github.com/petrinhu/astrofind/wiki/Glossary).
 
-🇧🇷 **Para quem é esta página.** Este é o manual completo do AstroFind 1.1.0. Ele segue o
+🇧🇷 **Para quem é esta página.** Este é o manual completo do AstroFind 1.2.2. Ele segue o
 caminho real de quem observa: **planejar → carregar → calibrar → reduzir → encontrar → medir →
 relatar → enviar**. Serve para quem vai relatar pela primeira vez e também para quem já usa o
 Astrometrica e envia ao MPC: cada seção tem um selo de nível (🟢 Iniciante, 🟡 Intermediário,
@@ -188,7 +188,7 @@ Uma boa astrometria de asteroides começa antes da primeira foto:
    [Part 5](#part-5--data-reduction-background-star-detection-and-plate-solving--parte-5--redução-de-dados-fundo-detecção-de-estrelas-e-plate-solving)).
 4. Click **OK**. The status bar toasts "Settings saved.".
 
-> ⚠️ **Watch out / Atenção** — If the site stays at 0°, 0°, Data Reduction warns
+> ⚠️ **Watch out / Atenção** — If the site stays at 0°, 0°, Run Data Reduction warns
 > "Localização não configurada": your positions would be reported as if seen from the centre of
 > the Earth. Fix the location before reporting.
 
@@ -215,7 +215,7 @@ Uma boa astrometria de asteroides começa antes da primeira foto:
 3. Em **Conexões / Connections → Plate Solving → Backend:** escolha *astrometry.net (online)* ou
    *ASTAP (local, offline)* (veja a
    [Parte 5](#part-5--data-reduction-background-star-detection-and-plate-solving--parte-5--redução-de-dados-fundo-detecção-de-estrelas-e-plate-solving)).
-4. Clique em **OK**. Aparece o aviso "Settings saved." / configurações salvas.
+4. Clique em **OK**. Aparece o aviso "Configurações salvas.".
 
 > ⚠️ **Atenção** — Se o local ficar em 0°, 0°, a Redução de Dados avisa "Localização não
 > configurada": suas posições seriam relatadas como se vistas do centro da Terra. Corrija o
@@ -231,14 +231,14 @@ Uma boa astrometria de asteroides começa antes da primeira foto:
 
 🇬🇧 **English**
 
-1. Choose **File → Load Images...** / **Arquivo → Carregar Imagens...** (toolbar button, or the
+1. Choose **File → Import Images...** / **Arquivo → Importar Imagens...** (toolbar button, or the
    **▶ Do it** button of step 1 in the Workflow panel).
 2. Select all the frames of one field (FITS, SER, XISF, TIFF/PNG/BMP/JPEG, DSLR RAW, NASA PDS,
    or an archive — details in [File-Formats](https://github.com/petrinhu/astrofind/wiki/File-Formats)). You can also drag and drop FITS files or
    archives onto the window.
 3. If images are already loaded, AstroFind asks "Sessão em andamento": **Acréscimo** adds the new
-   files, **Novo Projeto** starts clean (and resets pixel scale, saturation, location and time
-   offset).
+   files, **Novo Projeto** starts clean (and resets pixel scale, saturation and location; your
+   Time Offset is kept).
 
 **What you should see:** one window per image, tiled; thumbnails in the **Images** bar; the
 Log shows `Loaded: <file> [W×H] JD=…` for each file; an information bar above the images shows
@@ -246,33 +246,34 @@ chips such as "✓ Escala …\"/px", "✓ WCS pré-resolvido", "✓ Data/hora UT
 "✓ Localização …", or "⚠" chips with a button that opens Settings. A notice "Imagens
 carregadas" says whether the images are black-and-white or colour.
 
-- If the image looks black, that is only the display: use **Images → Background and Range...**
-  / **Imagens → Fundo e Intervalo...** (⟳ Auto, transfer function, false colour). This does not
+- If the image looks black, that is only the display: use **Image Tools → Adjust Black Point and Contrast…**
+  / **Ferramentas de Imagem → Ajustar Ponto Preto e Contraste...** (⟳ Auto, transfer function, false colour). This does not
   change the data.
 - The session holds up to **20 images**. The limit message says to raise it in Settings, but
   there is no such field.
 - AstroFind reads pixel scale, saturation, location and MPC code from the first image when
   your settings are empty.
 
-> ⚠️ **Watch out / Atenção** — `Ctrl+L` is assigned to both **Load Images...** and **Tools →
-> Light Curve…**; the key may do nothing. Use the menu or the toolbar.
+> 💡 **Version 1.1.0 / Versão 1.1.0** — in 1.1.0 and earlier `Ctrl+L` was assigned to both
+> **Import Images...** and **Utilities → Light Curve…**, so the key could do nothing; use the menu or
+> the toolbar there. Version 1.2.0 moves Light Curve to `Ctrl+Shift+L`.
 
 > ⚠️ **DSLR RAW and files without a time zone** — the Log shows
 > "DATE-OBS sem fuso horário e sem TIMESYS — assumido UTC; verifique se a câmera grava hora
 > local." This means AstroFind *assumed* the time is UTC. Read
 > [Part 11](#part-11--getting-the-time-right--parte-11--acertando-o-horário) before measuring.
-> **NASA PDS** images rarely have a plate solution: run Data Reduction before measuring.
+> **NASA PDS** images rarely have a plate solution: run Run Data Reduction before measuring.
 
 🇧🇷 **Português**
 
-1. Escolha **Arquivo → Carregar Imagens...** / **File → Load Images...** (botão da barra de
+1. Escolha **Arquivo → Importar Imagens...** / **File → Import Images...** (botão da barra de
    ferramentas, ou o botão **▶ Executar** da etapa 1 no painel de Fluxo).
 2. Selecione todos os quadros de um campo (FITS, SER, XISF, TIFF/PNG/BMP/JPEG, RAW de DSLR,
    NASA PDS, ou um arquivo compactado — detalhes em [File-Formats](https://github.com/petrinhu/astrofind/wiki/File-Formats)). Também dá para arrastar
    e soltar arquivos FITS ou compactados na janela.
 3. Se já houver imagens carregadas, o AstroFind pergunta "Sessão em andamento": **Acréscimo**
    adiciona os novos arquivos, **Novo Projeto** começa do zero (e zera escala de pixel,
-   saturação, localização e deslocamento de tempo).
+   saturação e localização; seu Deslocamento de tempo é mantido).
 
 **O que você deve ver:** uma janela por imagem, lado a lado; miniaturas na barra **Imagens**; o
 Registro mostra `Loaded: <arquivo> [L×A] JD=…` para cada arquivo; uma barra de informações
@@ -281,16 +282,18 @@ acima das imagens mostra etiquetas como "✓ Escala …\"/px", "✓ WCS pré-res
 Configurações. Um aviso "Imagens carregadas" informa se as imagens são preto e branco ou
 coloridas.
 
-- Se a imagem parecer preta, é só a exibição: use **Imagens → Fundo e Intervalo...** /
-  **Images → Background and Range...** (⟳ Auto, função de transferência, cor falsa). Isso não
+- Se a imagem parecer preta, é só a exibição: use **Ferramentas de Imagem → Ajustar Ponto Preto e Contraste...** /
+  **Ferramentas de Imagem → Adjust Black Point and Contrast…** (⟳ Auto, função de transferência, cor falsa). Isso não
   altera os dados.
 - A sessão aceita até **20 imagens**. A mensagem de limite manda aumentar nas Configurações, mas
   esse campo não existe.
 - O AstroFind lê escala de pixel, saturação, localização e código MPC da primeira imagem quando
   suas configurações estão vazias.
 
-> ⚠️ **Atenção** — `Ctrl+L` está ligado a **Carregar Imagens...** e também a **Ferramentas →
-> Curva de Luz…**; a tecla pode não fazer nada. Use o menu ou a barra de ferramentas.
+> 💡 **Versão 1.1.0** — na 1.1.0 e anteriores o `Ctrl+L` estava ligado a **Importar
+> Imagens...** e também a **Utilitários → Curva de Luz…**, então a tecla podia não fazer nada;
+> lá, use o menu ou a barra de ferramentas. A versão 1.2.0 passa a Curva de
+> Luz para `Ctrl+Shift+L`.
 
 > ⚠️ **RAW de DSLR e arquivos sem fuso horário** — o Registro mostra
 > "DATE-OBS sem fuso horário e sem TIMESYS — assumido UTC; verifique se a câmera grava hora
@@ -330,17 +333,17 @@ Calibration removes the camera's own signature from your images (see [Glossary](
 1. Build masters (optional): in the **Calibration** dock, click **Build Master…** /
    **Construir Master…** in the *Dark Frame* group, **Add Files…** (at least 2), choose
    *Average* or *Median*, then **Build Master**. Repeat in the *Flat Field* group.
-2. Or load ready masters: **File → Load Dark Frame...** / **Arquivo → Carregar Dark Frame...**
-   and **File → Load Flat Field...** / **Arquivo → Carregar Flat Field...**. Or use the guided
+2. Or load ready masters: **File → Use Dark Frame for Calibration…** / **Arquivo → Usar Dark de Calibração...**
+   and **File → Use Flat Field for Calibration…** / **Arquivo → Usar Flat de Calibração...**. Or use the guided
    **File → Calibration Wizard…** / **Arquivo → Assistente de Calibração…**.
 3. Apply: **Apply to All Images** / **Aplicar a Todas as Imagens** in the dock, or right-click one
    image → **Apply Dark Frame…** / **Apply Flat Field…**. If you skip this, the frames are
-   applied automatically during Data Reduction.
+   applied automatically during Run Data Reduction.
 
 **What you should see:** the dock shows "✓ <name>" with the frame size; a toast
 "Calibration applied to N image(s)".
 
-Two more corrections run inside Data Reduction:
+Two more corrections run inside Run Data Reduction:
 
 - **Bad pixels** (hot pixels, bad columns) are replaced by the median of their 3×3 neighbours.
   On by default (**Camera → Bad Pixel Correction**, threshold 5σ). Keep it on.
@@ -367,15 +370,15 @@ A calibração tira da imagem a "assinatura" da própria câmera (veja o [Gloss�
   o flat de bias ou dark para você. Se precisar de um flat totalmente calibrado, prepare-o em
   outro programa e carregue o resultado em FITS.
 - Dark e flat precisam ser **FITS** com o **mesmo tamanho** das suas imagens; senão o Registro
-  diz "Image %1: dark frame size mismatch — skipped".
+  diz "Imagem N: tamanho do dark frame incompatível — ignorado".
 
 **Passos:**
 
 1. Monte masters (opcional): no painel **Calibração**, clique em **Construir Master…** /
    **Build Master…** no grupo *Dark Frame*, **Add Files…** (pelo menos 2), escolha *Average*
    (média) ou *Median* (mediana) e depois **Build Master**. Repita no grupo *Flat Field*.
-2. Ou carregue masters prontos: **Arquivo → Carregar Dark Frame...** / **File → Load Dark
-   Frame...** e **Arquivo → Carregar Flat Field...** / **File → Load Flat Field...**. Ou use o
+2. Ou carregue masters prontos: **Arquivo → Usar Dark de Calibração...** / **File → Use Dark
+   Frame for Calibration…** e **Arquivo → Usar Flat de Calibração...** / **File → Use Flat Field for Calibration…**. Ou use o
    guia **Arquivo → Assistente de Calibração…** / **File → Calibration Wizard…**.
 3. Aplique: **Aplicar a Todas as Imagens** / **Apply to All Images** no painel, ou clique com o
    botão direito numa imagem → **Aplicar Dark Frame…** / **Aplicar Flat Field…**. Se você pular
@@ -400,8 +403,8 @@ Mais duas correções rodam dentro da Redução de Dados:
 
 🇬🇧 **English**
 
-Run **Astrometry → Data Reduction...** (`Ctrl+A`) / **Astrometria → Redução de Dados...**, or
-**▶ Do it** on workflow step 2. **Astrometry → Stop Data Reduction** (`Ctrl+.`) cancels it. For
+Run **Astrometry Tools → Run Data Reduction...** (`Ctrl+A`) / **Ferramentas de Astrometria → Executar Redução de Dados...**, or
+**▶ Do it** on workflow step 2. **Astrometry Tools → Stop Data Reduction** (`Ctrl+.`) cancels it. For
 each image AstroFind:
 
 1. Applies calibration, bad-pixel correction and (if enabled) background subtraction
@@ -427,20 +430,21 @@ each image AstroFind:
 
 **What you should see:** "  Solved! RA=… Dec=… scale=…\"/px" per image, then
 "Redução concluída: N resolvidas, N com WCS pré-existente, N falhou". The status bar says
-"Step 2 done — run Known Object Overlay (Ctrl+K)".
+"Step 2 done - show Known Objects (Ctrl+K)".
 
 > 💡 **Tip / Dica** — **Connections → Save WCS back to FITS file after plate solve** writes the
 > solution into your *original* file. Leave it off unless you want that; use
-> **File → Save as FITS...** to write a `<name>_wcs.fits` copy instead.
+> **File → Save FITS Copy...** to write a `<name>_wcs.fits` copy instead.
 
-> ⚠️ **Watch out / Atenção** — Data Reduction also adds the **Time Offset** and **ΔT** to each
-> image's time, and does so again every time you run it. See
+> 💡 **Time / Horário** — Run Data Reduction adds your **Time Offset** (camera-clock correction, in
+> seconds) to each image's time **once**; running it again is safe. ΔT is not added to the
+> report time. (Version 1.1.0 and earlier added Time Offset and ΔT again on every run.) See
 > [Part 11](#part-11--getting-the-time-right--parte-11--acertando-o-horário).
 
 🇧🇷 **Português**
 
-Rode **Astrometria → Redução de Dados...** (`Ctrl+A`) / **Astrometry → Data Reduction...**, ou
-**▶ Executar** na etapa 2 do fluxo. **Astrometria → Parar Redução de Dados** (`Ctrl+.`)
+Rode **Ferramentas de Astrometria → Executar Redução de Dados...** (`Ctrl+A`) / **Astrometry Tools → Run Data Reduction...**, ou
+**▶ Executar** na etapa 2 do fluxo. **Ferramentas de Astrometria → Parar Redução de Dados** (`Ctrl+.`)
 cancela. Para cada imagem o AstroFind:
 
 1. Aplica calibração, correção de pixels ruins e (se ligada) subtração de fundo
@@ -449,7 +453,7 @@ cancela. Para cada imagem o AstroFind:
    (**Detecção → Limiar de detecção:**, padrão 4σ), até as 500 mais brilhantes. Fontes
    alongadas são marcadas como **traços** (elipses laranja — talvez um asteroide rápido ou um
    satélite); pares grudados são separados (círculos duplos magenta). Registro:
-   "Image %1: %2 stars found".
+   "Imagem N: M estrelas encontradas".
 3. **Faz o plate solving** (descobre para onde a imagem aponta no céu, sua escala e rotação — o
    **WCS**, veja o [Glossário](https://github.com/petrinhu/astrofind/wiki/Glossary)). Imagens que já têm WCS no cabeçalho são puladas
    ("WCS pré-existente — plate solving ignorado").
@@ -462,16 +466,18 @@ cancela. Para cada imagem o AstroFind:
 | Privacidade | Envia sua imagem (não pública) | Nada sai do seu PC |
 | Bom para | Iniciantes, campos desconhecidos | Muitas imagens, sem internet, campo mais ou menos conhecido |
 
-**O que você deve ver:** "  Solved! RA=… Dec=… scale=…\"/px" para cada imagem e depois
+**O que você deve ver:** "  Resolvido! AR=… Dec=… escala=…\"/px" para cada imagem e depois
 "Redução concluída: N resolvidas, N com WCS pré-existente, N falhou". A barra de status diz
-"Step 2 done — run Known Object Overlay (Ctrl+K)".
+"Passo 2 concluído - mostre Objetos Conhecidos (Ctrl+K)".
 
 > 💡 **Dica** — **Conexões → Salvar WCS no arquivo FITS após solução de campo** grava a solução
 > no seu arquivo *original*. Deixe desligado, a menos que queira isso; use
-> **Arquivo → Salvar como FITS...** para gravar uma cópia `<nome>_wcs.fits`.
+> **Arquivo → Salvar Cópia em FITS...** para gravar uma cópia `<nome>_wcs.fits`.
 
-> ⚠️ **Atenção** — A Redução de Dados também soma o **Deslocamento de tempo** e o **ΔT** ao
-> horário de cada imagem, e soma de novo toda vez que você a roda. Veja a
+> 💡 **Horário** — A Execução da Redução de Dados soma o seu **Deslocamento de tempo** (correção do relógio
+> da câmera, em segundos) ao horário de cada imagem **uma vez**; rodar de novo não causa
+> problema. O ΔT não é somado ao horário do relatório. (A versão 1.1.0 e anteriores somavam o
+> Deslocamento de tempo e o ΔT de novo a cada execução.) Veja a
 > [Parte 11](#part-11--getting-the-time-right--parte-11--acertando-o-horário).
 
 ---
@@ -482,7 +488,7 @@ cancela. Para cada imagem o AstroFind:
 
 🇬🇧 **English**
 
-Run **Tools → Known Object Overlay** (`Ctrl+K`) / **Ferramentas → Sobreposição de Objetos
+Run **Utilities → Show Known Objects** (`Ctrl+K`) / **Utilitários → Mostrar Objetos
 Conhecidos**, or workflow step 3. It does two things:
 
 **1. Reference stars (catalog).** Stars of a precise catalog are matched to your detected
@@ -506,21 +512,21 @@ asteroids and comets are in the field at the image time. If SkyBoT cannot be rea
 Known objects are green (asteroids), light blue (planets) or orange (comets), labelled with
 their number or name. Log: "SkyBoT: N known object(s) in field".
 
-- Get MPCORB.DAT with **Internet → Download MPCOrb** / **Internet → Baixar MPCOrb** (the dialog
-  says ~200 MB; the status-bar tip says ~500 MB). Refresh it with **Internet → Update MPCOrb**.
+- Get MPCORB.DAT with **Internet → Download MPCOrb Database** / **Internet → Baixar Banco MPCOrb** (the dialog
+  says ~200 MB; the status-bar tip says ~500 MB). Refresh it with **Internet → Update MPCOrb Database**.
   **File → Reload MPCOrb** re-reads the file from disk.
 - **Internet → Query Horizons…** asks JPL Horizons for one object and can **Add to Overlay**.
   The ephemeris is geocentric (from the Earth's centre), so it can differ from your view by a
   few arcseconds for nearby objects.
-- **Tools → Ecliptic / Galactic Overlay** (`Ctrl+E`) draws the ecliptic and the Milky Way plane.
+- **Utilities → Ecliptic / Galactic Overlay** (`Ctrl+E`) draws the ecliptic and the Milky Way plane.
 
 **What you should see:** yellow crosses on catalog stars, green labels on known asteroids, the
 **Image Catalog** dock listing "Estrela", "Estrela Guia" and "Asteroide Conhecido" rows.
 
 🇧🇷 **Português**
 
-Rode **Ferramentas → Sobreposição de Objetos Conhecidos** (`Ctrl+K`) / **Tools → Known Object
-Overlay**, ou a etapa 3 do fluxo. Ela faz duas coisas:
+Rode **Utilitários → Mostrar Objetos Conhecidos** (`Ctrl+K`) / **Utilities → Show Known
+Objects**, ou a etapa 3 do fluxo. Ela faz duas coisas:
 
 **1. Estrelas de referência (catálogo).** Estrelas de um catálogo preciso são casadas com as
 estrelas detectadas. Isso dá o **RMS do WCS** por imagem ("Image %1: WCS RMS = %2\" (%3
@@ -544,13 +550,13 @@ responder e o **MPCORB.DAT** existir, ele calcula as posições a partir desse a
 ("Scanning MPCORB…"). Objetos conhecidos aparecem em verde (asteroides), azul-claro (planetas)
 ou laranja (cometas), com número ou nome. Registro: "SkyBoT: N known object(s) in field".
 
-- Baixe o MPCORB.DAT em **Internet → Baixar MPCOrb** / **Internet → Download MPCOrb** (a janela
+- Baixe o MPCORB.DAT em **Internet → Baixar Banco MPCOrb** / **Internet → Download MPCOrb Database** (a janela
   diz ~200 MB; a dica da barra de status diz ~500 MB). Atualize com **Internet → Atualizar
-  MPCOrb**. **Arquivo → Recarregar MPCOrb** relê o arquivo do disco.
+  Banco MPCOrb**. **Arquivo → Recarregar MPCOrb** relê o arquivo do disco.
 - **Internet → Consultar Horizons…** pede ao JPL Horizons a posição de um objeto e permite
   **Adicionar à Sobreposição**. A efeméride é geocêntrica (do centro da Terra), então pode
   diferir alguns segundos de arco do que você vê, para objetos próximos.
-- **Ferramentas → Sobreposição Eclíptica / Galáctica** (`Ctrl+E`) desenha a eclíptica e o plano
+- **Utilitários → Sobreposição Eclíptica / Galáctica** (`Ctrl+E`) desenha a eclíptica e o plano
   da Via Láctea.
 
 **O que você deve ver:** cruzes amarelas nas estrelas de catálogo, rótulos verdes nos
@@ -567,20 +573,20 @@ Guia" e "Asteroide Conhecido".
 
 **Blink** (showing the frames one after another; stars stay still, the asteroid jumps):
 
-1. **Tools → Blink Images** (`Ctrl+B`) / **Ferramentas → Piscar Imagens**. Needs at least 2
+1. **Utilities → Begin Blink Mode** (`Ctrl+B`) / **Utilitários → Ativar Modo de Piscagem**. Needs at least 2
    images.
 2. Keys in the blink view: `Space` play/pause, `←`/`→` previous/next, `Esc` stop. The
    **Speed** slider sets 50–2000 ms per frame.
 3. For faint objects click **Sharpen: Off** to cycle *USM* (unsharp mask) → *LoG* (Laplacian).
-4. Stop with **Tools → Stop Blinking** (`Ctrl+F9`).
+4. Stop with **Utilities → End Blink Mode** (`Ctrl+F9`).
 
-**Automatic Moving Object Detection (MOD):** **Astrometry → Moving Object Detection...**
-(`Ctrl+M`) / **Astrometria → Detecção de Objetos em Movimento...**. It links detections that
+**Automatic Moving Object Detection (MOD):** **Astrometry Tools → Detect Moving Objects...**
+(`Ctrl+M`) / **Ferramentas de Astrometria → Detectar Objetos em Movimento...**. It links detections that
 move in a straight line at a steady rate across at least 3 frames, with SNR ≥ 5 (**Detection →
 MOD min. SNR:**). A box lists the candidates ("#1 dx=… dy=… px/frame …"), and each is marked
 "Cand #N" on the images. **Always confirm a candidate by eye in the blink.**
 
-**Compare Sessions** (**Tools → Compare Sessions…**, `Ctrl+Shift+C`) subtracts a reference
+**Compare Sessions** (**Utilities → Compare Sessions…**, `Ctrl+Shift+C`) subtracts a reference
 image of the same field from your images and shows what is left in a "Residual" window — useful
 to spot anything new.
 
@@ -591,21 +597,21 @@ measure and report it: known objects need observations too.
 
 **Blink** (mostrar os quadros um após o outro; as estrelas ficam paradas, o asteroide pula):
 
-1. **Ferramentas → Piscar Imagens** (`Ctrl+B`) / **Tools → Blink Images**. Precisa de pelo menos
+1. **Utilitários → Ativar Modo de Piscagem** (`Ctrl+B`) / **Utilities → Begin Blink Mode**. Precisa de pelo menos
    2 imagens.
 2. Teclas no blink: `Espaço` toca/pausa, `←`/`→` anterior/próxima, `Esc` para. O controle
    **Speed** ajusta de 50 a 2000 ms por quadro.
 3. Para objetos fracos clique em **Nitidez: Desativado** para alternar *USM* (máscara de
    nitidez) → *LoG* (Laplaciano).
-4. Pare com **Ferramentas → Parar Piscar** (`Ctrl+F9`).
+4. Pare com **Utilitários → Encerrar Modo de Piscagem** (`Ctrl+F9`).
 
-**Detecção automática de objetos em movimento (MOD):** **Astrometria → Detecção de Objetos em
-Movimento...** (`Ctrl+M`) / **Astrometry → Moving Object Detection...**. Ela liga detecções que
+**Detecção automática de objetos em movimento (MOD):** **Ferramentas de Astrometria → Detectar Objetos em
+Movimento...** (`Ctrl+M`) / **Astrometry Tools → Detect Moving Objects...**. Ela liga detecções que
 andam em linha reta, com velocidade constante, em pelo menos 3 quadros, com SNR ≥ 5 (**Detecção
 → MOD SNR mín.:**). Uma janela lista os candidatos ("#1 dx=… dy=… px/frame …"), e cada um é
 marcado "Cand #N" nas imagens. **Sempre confirme um candidato a olho no blink.**
 
-**Comparar Sessões** (**Ferramentas → Comparar Sessões…**, `Ctrl+Shift+C`) subtrai uma imagem de
+**Comparar Sessões** (**Utilitários → Comparar Sessões…**, `Ctrl+Shift+C`) subtrai uma imagem de
 referência do mesmo campo das suas imagens e mostra o que sobra numa janela "Residual" — útil
 para achar algo novo.
 
@@ -620,10 +626,10 @@ ainda pode medir e relatar: objetos conhecidos também precisam de observações
 
 🇬🇧 **English**
 
-- **Images → Re-Stack Images** / **Imagens → Re-empilhar Imagens** combines the frames aligned
+- **Image Tools → Rebuild Stack** / **Ferramentas de Imagem → Reconstruir Empilhamento** combines the frames aligned
   on the *stars* (Average, Median or Add). Stars get deeper; a moving asteroid smears. Result:
   `stacked.fits` in a new window.
-- **Astrometry → Stack Images...** (`Ctrl+T`) / **Astrometria → Empilhar Imagens...** is
+- **Astrometry Tools → Stack Images...** (`Ctrl+T`) / **Ferramentas de Astrometria → Empilhar Imagens...** is
   **Track & Stack**: you type the object's motion in pixels per frame (dX, dY — read them from
   the MOD candidate list) and choose the method. The frames are shifted to follow the
   *asteroid*, so it becomes a sharp dot while stars trail. Result: `track_stacked.fits`.
@@ -633,10 +639,10 @@ can; a stack has one combined time, and each single-frame position is worth more
 
 🇧🇷 **Português**
 
-- **Imagens → Re-empilhar Imagens** / **Images → Re-Stack Images** combina os quadros alinhados
+- **Ferramentas de Imagem → Reconstruir Empilhamento** / **Image Tools → Rebuild Stack** combina os quadros alinhados
   nas *estrelas* (Average, Median ou Add). As estrelas ficam mais profundas; um asteroide em
   movimento borra. Resultado: `stacked.fits` numa nova janela.
-- **Astrometria → Empilhar Imagens...** (`Ctrl+T`) / **Astrometry → Stack Images...** é o
+- **Ferramentas de Astrometria → Empilhar Imagens...** (`Ctrl+T`) / **Astrometry Tools → Stack Images...** é o
   **Track & Stack**: você digita o movimento do objeto em pixels por quadro (dX, dY — leia na
   lista de candidatos do MOD) e escolhe o método. Os quadros são deslocados para seguir o
   *asteroide*, que vira um ponto nítido enquanto as estrelas viram traços. Resultado:
@@ -663,10 +669,13 @@ para o MPC.
    - fits an elliptical **PSF** (the star's light profile, see [Glossary](https://github.com/petrinhu/astrofind/wiki/Glossary)) to find the exact
      centre (**centroid**) to a fraction of a pixel;
    - converts it to RA/Dec with the WCS;
-   - corrects **atmospheric refraction** (not for space telescopes);
+   - corrects **atmospheric refraction**, but only when the position did **not** already come
+     from a catalog plate solution (which absorbs refraction itself), and never for space
+     telescopes;
    - measures brightness (see [Part 10](#part-10--photometry--parte-10--fotometria));
    - names the object if a known object lies within 10 pixels.
-   The Log shows the refraction correction and the PSF shape. "PSF elongation=… — check
+   The Log shows the refraction correction (or, when skipped because of the plate solution,
+   "Refraction: not applied") and the PSF shape. "PSF elongation=… — check
    tracking, focus, or coma" means the star images are not round.
 4. The **Verification** / **Verificação** window opens: a 4× zoom of the spot, RA/Dec, Mag,
    FWHM, SNR, an **Object:** field and the list "Objetos conhecidos próximos:" (double-click an
@@ -693,10 +702,12 @@ observation; the dock's **Remove** button deletes selected rows (this cannot be 
    - ajusta uma **PSF** elíptica (o perfil de luz da estrela, veja o [Glossário](https://github.com/petrinhu/astrofind/wiki/Glossary))
      para achar o centro exato (**centroide**) com fração de pixel;
    - converte para AR/Dec com o WCS;
-   - corrige a **refração atmosférica** (não para telescópios espaciais);
+   - corrige a **refração atmosférica**, mas só quando a posição **não** veio de uma solução de
+     plate-solve por catálogo (que já absorve a refração), e nunca para telescópios espaciais;
    - mede o brilho (veja a [Parte 10](#part-10--photometry--parte-10--fotometria));
    - dá nome ao objeto se houver um objeto conhecido a até 10 pixels.
-   O Registro mostra a correção de refração e a forma da PSF. "PSF elongation=… — check
+   O Registro mostra a correção de refração (ou, quando pulada por causa da solução de placa,
+   "Refraction: not applied") e a forma da PSF. "PSF elongation=… — check
    tracking, focus, or coma" quer dizer que as estrelas não estão redondas.
 4. Abre a janela **Verificação** / **Verification**: zoom 4× do ponto, AR/Dec, Mag, FWHM, SNR,
    um campo **Object:** e a lista "Objetos conhecidos próximos:" (clique duplo numa entrada para
@@ -710,9 +721,9 @@ Clique duas vezes em **Object** ou **Band** para editar. **Editar → Desfazer**
 a última observação adicionada; o botão **Remover** do painel apaga as linhas selecionadas (não
 dá para desfazer).
 
-> ⚠️ **Atenção** — "Centroid failed — no source found at click position" quer dizer que você
+> ⚠️ **Atenção** — "Centroide falhou — nenhuma fonte encontrada na posição clicada" quer dizer que você
 > clicou longe demais do objeto. Aproxime (roda do mouse) e clique no centro dele. Dê a
-> designação em **Object:**; nome vazio vai para o relatório como `UNKN`.
+> designação em **Objeto:**; nome vazio vai para o relatório como `UNKN`.
 
 ---
 
@@ -733,10 +744,11 @@ magnitude, so do not report it (untick **Detection → Include magnitude in ADES
   clear/unfiltered). Remember the catalog band: UCAC4 is V-like, Gaia is G.
 - **Airmass** (how much air the light crossed) is always computed; the extinction correction
   is applied only if **Extinction coeff k:** is above 0.
-- **Tools → Growth Curve…** (`Ctrl+Shift+G`) shows how much light each aperture radius captures
+- **Utilities → Growth Curve…** (`Ctrl+Shift+G`) shows how much light each aperture radius captures
   and can set the optimal radius for you.
-- **Tools → Light Curve…** plots magnitude against time (open it from the menu; its `Ctrl+L`
-  clashes with Load Images). **Export PNG…** saves the plot.
+- **Utilities → Light Curve…** (`Ctrl+Shift+L`) plots magnitude against time. **Export PNG…**
+  saves the plot. (In 1.1.0 and earlier its shortcut was `Ctrl+L`, which clashed with Load
+  Images; open it from the menu there.)
 
 🇧🇷 **Português**
 
@@ -752,10 +764,11 @@ no relatório ADES**).
   sem filtro). Lembre a banda do catálogo: UCAC4 é parecida com V, Gaia é G.
 - A **massa de ar** (quanto ar a luz atravessou) é sempre calculada; a correção de extinção só é
   aplicada se **Coef. de extinção k:** for maior que 0.
-- **Ferramentas → Curva de Crescimento…** (`Ctrl+Shift+G`) mostra quanta luz cada raio de
+- **Utilitários → Curva de Crescimento…** (`Ctrl+Shift+G`) mostra quanta luz cada raio de
   abertura captura e pode ajustar o raio ideal para você.
-- **Ferramentas → Curva de Luz…** traça magnitude contra tempo (abra pelo menu; o `Ctrl+L`
-  conflita com Carregar Imagens). **Export PNG…** salva o gráfico.
+- **Utilitários → Curva de Luz…** (`Ctrl+Shift+L`) traça magnitude contra tempo. **Export
+  PNG…** salva o gráfico. (Na 1.1.0 e anteriores o atalho era `Ctrl+L`, que conflitava com
+  Carregar Imagens; lá, abra pelo menu.)
 
 ---
 
@@ -766,7 +779,9 @@ no relatório ADES**).
 🇬🇧 **English**
 
 The time in your report is the **middle of the exposure**. AstroFind uses the `JD` keyword if
-present, otherwise `DATE-OBS` + half of `EXPTIME`.
+present, otherwise `MJD-OBS` + half of `EXPTIME`, otherwise `DATE-OBS` + half of `EXPTIME`
+(when both `MJD-OBS` and `DATE-OBS` exist and differ by more than 1 s, the Log warns and
+`MJD-OBS` is used).
 
 **The "ambiguous time" warning.** A FITS `DATE-OBS` ending in `Z`, with a `±HH:MM` offset, or
 with `TIMESYS = 'UTC'` is clear. Without any of those, AstroFind *assumes* UTC and logs
@@ -778,26 +793,29 @@ every position will be computed for the wrong moment.
 What to do:
 
 1. Best: **set the camera clock to UTC** before observing, and sync it.
-2. If the clock was on local time or drifted, fix each image's time in **Images → Edit Image
-   Parameters...** / **Imagens → Editar Parâmetros da Imagem...** → **Julian Date:** (mid-exposure)
-   **before** running Data Reduction.
+2. If the clock was on local time or drifted, fix each image's time in **Image Tools → Edit Image
+   Settings...** / **Ferramentas de Imagem → Editar Configurações da Imagem...** → **Julian Date:** (mid-exposure)
+   **before** running Run Data Reduction.
 3. **Settings → Observer → Time Zone:** is *not* used to correct the images. Do not rely on it.
 
-**What Data Reduction does to the time** (as the app is today):
+**What Run Data Reduction does to the time:**
 
-- It adds **Time Offset** (**Observer → Time Offset:**, in seconds) to each image. ⚠️ When
-  this field is 0, loading images fills it with *longitude ÷ 15* (log: "Auto-fill: fuso
-  horário = UTC…h") — a value in hours that is then applied as seconds. Unless you really need a
-  clock correction in seconds, **set Time Offset back to 0 after loading and before Data
-  Reduction**.
-- It adds **ΔT** (**Camera → ΔT (TT − UTC):**, default 68 s). The report writes this time with
-  a `Z` (UTC) mark, so with the default value `obsTime` comes out about 68 s later than the UTC
-  mid-exposure. If you want `obsTime` to equal the UTC mid-exposure, set ΔT to 0 before Data
-  Reduction.
-- Both are added **again every time** you run Data Reduction. If you need to run it twice,
-  reload the images first.
-- **Time Precision:** (labelled "h") is really the number of decimals of the seconds in
-  `obsTime` (1 = tenths).
+- It adds **Time Offset** (**Observer → Time Offset:**, in seconds) to each image. This is a
+  camera-clock correction: leave it at `0` unless you know your clock error. It is applied
+  **once** — running Run Data Reduction again, or re-opening a project, does not add it again, and
+  changing the value applies only the difference. AstroFind never fills this field by itself.
+- It does **not** add **ΔT** (**Camera → ΔT (TT − UTC):**, default 68 s). The report time
+  `obsTime` stays in UTC (`Z`). ΔT is used only to compute known asteroids from the offline
+  MPCORB file; **leave it at the default**.
+- **Time Precision:** (0–3) is the number of decimals of the seconds in `obsTime`
+  (1 = tenths).
+
+> ⚠️ **Still on version 1.1.0?** There, Run Data Reduction added Time Offset and ΔT to each image
+> **again on every run**, so `obsTime` came out about 68 s late, and loading images filled Time
+> Offset with *longitude ÷ 15* (hours, applied as seconds). Workaround for 1.1.0: set **ΔT**
+> and **Time Offset** to `0` after loading and before Run Data Reduction, and reload the images
+> before running it a second time. Version 1.2.0 needs none of this; on its
+> first start it resets an old non-zero Time Offset to 0 once, with a warning in the Log.
 
 ✅ **Check before sending:** open the PSV tab of the report and compare `obsTime` with the
 mid-exposure UTC time you expect for one image.
@@ -805,7 +823,9 @@ mid-exposure UTC time you expect for one image.
 🇧🇷 **Português**
 
 O horário do relatório é o **meio da exposição**. O AstroFind usa a palavra-chave `JD` se ela
-existir, senão `DATE-OBS` + metade do `EXPTIME`.
+existir, senão `MJD-OBS` + metade do `EXPTIME`, senão `DATE-OBS` + metade do `EXPTIME`
+(quando `MJD-OBS` e `DATE-OBS` existem e diferem em mais de 1 s, o Registro avisa e o
+`MJD-OBS` é usado).
 
 **O aviso de "horário ambíguo".** Um `DATE-OBS` terminando em `Z`, com deslocamento `±HH:MM`, ou
 com `TIMESYS = 'UTC'` é claro. Sem nada disso, o AstroFind *supõe* UTC e registra
@@ -818,26 +838,31 @@ O que fazer:
 
 1. Melhor: **acerte o relógio da câmera em UTC** antes de observar e sincronize-o.
 2. Se o relógio estava em hora local ou atrasado/adiantado, corrija o horário de cada imagem em
-   **Imagens → Editar Parâmetros da Imagem...** / **Images → Edit Image Parameters...** →
-   **Julian Date:** (meio da exposição) **antes** de rodar a Redução de Dados.
+   **Ferramentas de Imagem → Editar Configurações da Imagem...** / **Image Tools → Edit Image Settings...** →
+   **Data Juliana:** (meio da exposição) **antes** de rodar a Redução de Dados.
 3. **Configurações → Observador → Fuso horário:** *não* é usado para corrigir as imagens. Não
    conte com ele.
 
-**O que a Redução de Dados faz com o horário** (como o app está hoje):
+**O que a Redução de Dados faz com o horário:**
 
 - Soma o **Deslocamento de tempo** (**Observador → Deslocamento de tempo:**, em segundos) a cada
-  imagem. ⚠️ Quando esse campo está em 0, carregar imagens o preenche com *longitude ÷ 15*
-  (registro: "Auto-fill: fuso horário = UTC…h") — um valor em horas que depois é aplicado como
-  segundos. A menos que você realmente precise de uma correção de relógio em segundos,
-  **volte o Deslocamento de tempo para 0 depois de carregar e antes da Redução de Dados**.
-- Soma o **ΔT** (**Câmera → ΔT (TT − UTC):**, padrão 68 s). O relatório grava esse horário com a
-  marca `Z` (UTC), então com o valor padrão o `obsTime` sai cerca de 68 s depois do meio da
-  exposição em UTC. Se quiser que o `obsTime` seja igual ao meio da exposição em UTC, ponha ΔT
-  em 0 antes da Redução de Dados.
-- Os dois são somados **de novo a cada vez** que você roda a Redução de Dados. Se precisar rodar
-  duas vezes, recarregue as imagens antes.
-- **Precisão de tempo:** (marcada "h") é na verdade o número de casas decimais dos segundos no
-  `obsTime` (1 = décimos).
+  imagem. É uma correção do relógio da câmera: deixe em `0`, a menos que saiba o erro do seu
+  relógio. Ele é aplicado **uma vez** — rodar a Redução de Dados de novo, ou reabrir um
+  projeto, não soma outra vez, e mudar o valor aplica só a diferença. O AstroFind nunca
+  preenche esse campo sozinho.
+- **Não** soma o **ΔT** (**Câmera → ΔT (TT − UTC):**, padrão 68 s). O horário do relatório
+  `obsTime` fica em UTC (`Z`). O ΔT só é usado para calcular os asteroides conhecidos pelo
+  arquivo offline MPCORB; **deixe no padrão**.
+- **Precisão de tempo:** (0–3) é o número de casas decimais dos segundos no `obsTime`
+  (1 = décimos).
+
+> ⚠️ **Ainda na versão 1.1.0?** Nela, a Redução de Dados somava o Deslocamento de tempo e o ΔT
+> a cada imagem **de novo a cada execução**, então o `obsTime` saía cerca de 68 s atrasado, e
+> carregar imagens preenchia o Deslocamento de tempo com *longitude ÷ 15* (horas, aplicadas
+> como segundos). Contorno na 1.1.0: ponha **ΔT** e **Deslocamento de tempo** em `0` depois de
+> carregar e antes da Redução de Dados, e recarregue as imagens antes de rodar uma segunda vez.
+> A versão 1.2.0 não precisa de nada disso; na primeira execução ela zera
+> uma vez um Deslocamento de tempo antigo diferente de 0, com um aviso no Registro.
 
 ✅ **Confira antes de enviar:** abra a aba PSV do relatório e compare o `obsTime` com o horário
 UTC de meio de exposição que você espera para uma imagem.
@@ -880,7 +905,7 @@ UTC de meio de exposição que você espera para uma imagem.
    Telescópio. Para incluir contato marque **Incluir informações de contato no relatório ADES**
    e preencha Contato 1/2 e E-mail.
 2. Abra **Arquivo → Ver Arquivo de Relatório ADES** / **File → View ADES Report File** (botão
-   "View ADES Report" da barra, ou a etapa 6 do fluxo). Se **Conexões → Pasta de saída de
+   "Ver Relatório ADES" da barra, ou a etapa 6 do fluxo). Se **Conexões → Pasta de saída de
    relatórios:** estiver preenchida, `ades_report.xml` e `ades_report.psv` são salvos lá
    automaticamente antes.
 3. A janela **Pré-visualização do relatório ADES 2022** mostra "N observation(s) — Station: …"
@@ -888,13 +913,13 @@ UTC de meio de exposição que você espera para uma imagem.
    AR/Dec (`sys=ICRF`), `rmsRA`/`rmsDec` (do RMS do WCS, padrão 0,5″), o catálogo (`astCat`) e,
    se houver, magnitude e banda.
 4. Revise e escolha:
-   - **Save…** (aba visível), **Save to Reports Folder** (os dois arquivos, por padrão na sua
-     pasta pessoal — não é a mesma pasta do passo 2), **Copy**, **Export PDF…** (um resumo para
+   - **Salvar…** (aba visível), **Salvar na Pasta de Relatórios** (os dois arquivos, por padrão na sua
+     pasta pessoal — não é a mesma pasta do passo 2), **Copiar**, **Exportar PDF…** (um resumo para
      imprimir, com miniaturas).
-   - **Submit to MPC (HTTP)**: após confirmação, envia o PSV para o endereço do MPC em
+   - **Enviar ao MPC (HTTP)**: após confirmação, envia o PSV para o endereço do MPC em
      **Conexões → Envio ao MPC → URL de envio:**. Se falhar, o AstroFind oferece o e-mail.
-   - **Submit to MPC (Email)**: abre seu programa de e-mail endereçado a
-     `obs@minorplanetcenter.net` com o PSV no corpo (avisa "Large Report" acima de 2000
+   - **Enviar ao MPC (E-mail)**: abre seu programa de e-mail endereçado a
+     `obs@minorplanetcenter.net` com o PSV no corpo (avisa "Relatório Grande" acima de 2000
      caracteres).
    - **Enviar para Professor**: só quando há e-mail de professor configurado (Parte 14).
 
@@ -916,9 +941,9 @@ UTC de meio de exposição que você espera para uma imagem.
   image files where they are.
 - **File → Open Project...** (`Ctrl+O`) reloads the images from disk (and re-extracts them from
   their archive). If a file moved, choose **Localizar…**, **Pular** or **Cancelar tudo**.
-  **Projetos Recentes** lists the last 5 projects.
-- **File → Close Project** offers to save first. **File → Reset Files** (`Ctrl+R`) and
-  **Fechar Imagens** (`Ctrl+W`) clear everything **without asking to save**.
+  **Recent Projects** lists the last 5 projects.
+- **File → Close Project** offers to save first. **File → Reset Session Files** (`Ctrl+R`) and
+  **Close Loaded Images** (`Ctrl+W`) clear everything **without asking to save**.
 - **File → Open Recent...** reopens every image in one of the last 8 folders.
 
 🇧🇷 **Português**
@@ -930,7 +955,7 @@ UTC de meio de exposição que você espera para uma imagem.
 - **Arquivo → Abrir Projeto...** (`Ctrl+O`) recarrega as imagens do disco (e as extrai de novo do
   arquivo compactado). Se um arquivo mudou de lugar, escolha **Localizar…**, **Pular** ou
   **Cancelar tudo**. **Projetos Recentes** lista os 5 últimos projetos.
-- **Arquivo → Fechar Projeto** oferece salvar antes. **Arquivo → Resetar Arquivos** (`Ctrl+R`) e
+- **Arquivo → Fechar Projeto** oferece salvar antes. **Arquivo → Limpar Arquivos da Sessão** (`Ctrl+R`) e
   **Fechar Imagens** (`Ctrl+W`) limpam tudo **sem perguntar se quer salvar**.
 - **Arquivo → Abrir Recente...** reabre todas as imagens de uma das 8 últimas pastas.
 
@@ -942,8 +967,8 @@ UTC de meio de exposição que você espera para uma imagem.
 
 🇬🇧 **English**
 
-- The **Workflow** panel (left) lists the 6 steps: Load Images, Data Reduction, Known Object
-  Overlay, Blink Images, Measure Objects, ADES Report. ○ = not yet, ▶ = next, ✓ = done. Click
+- The **Workflow** panel (left) lists the 6 steps: Import Images, Run Data Reduction, Show Known
+  Objects, Begin Blink Mode, Measure Objects, ADES Report. ○ = not yet, ▶ = next, ✓ = done. Click
   **▶ Do it** / **▶ Executar** on the next step.
 - **Fluxo automático** (checkbox, off by default) runs steps 2, 3 and 4 by itself after loading.
 - Teachers: set everything up once, then **File → Exportar Configuração da Escola...** writes
@@ -959,8 +984,8 @@ UTC de meio de exposição que você espera para uma imagem.
 
 🇧🇷 **Português**
 
-- O painel **Fluxo de Trabalho** (à esquerda) lista as 6 etapas: Carregar Imagens, Redução de
-  Dados, Obj. Conhecidos, Piscar Imagens, Medir Objetos, Relatório ADES. ○ = ainda não,
+- O painel **Fluxo de Trabalho** (à esquerda) lista as 6 etapas: Importar Imagens, Executar Redução de
+  Dados, Mostrar Conhecidos, Ativar Modo de Piscagem, Medir Objetos, Relatório ADES. ○ = ainda não,
   ▶ = próxima, ✓ = feita. Clique em **▶ Executar** na próxima etapa.
 - **Fluxo automático** (caixa, desligada por padrão) roda as etapas 2, 3 e 4 sozinho depois de
   carregar.
@@ -971,7 +996,7 @@ UTC de meio de exposição que você espera para uma imagem.
   Professor** (abre um e-mail com o PSV).
 
 > ⚠️ **Atenção** — O `.ini` contém *todas* as configurações. Se a sua versão guarda a chave de
-> API do astrometry.net em texto puro (as Configurações mostram "⚠ Stored in plain text"), a
+> API do astrometry.net em texto puro (as Configurações mostram "⚠ Armazenado em texto simples"), a
 > chave vai junto no arquivo.
 
 ---
@@ -980,16 +1005,22 @@ UTC de meio de exposição que você espera para uma imagem.
 
 🔴 **Advanced / Avançado**
 
-🇬🇧 Positions are reported in the ICRF frame of the reference catalog: the plate solution
-already absorbs annual aberration (AstroFind logs it for information only), and the only
-correction applied on top is atmospheric refraction (Bennett formula). The mathematics of WCS
-projections, PSF fitting, photometry and the ADES format is in [Advanced](https://github.com/petrinhu/astrofind/wiki/Advanced) and in
+🇬🇧 Positions are reported as astrometric ICRF positions: the plate solution already absorbs
+annual aberration and precession/nutation (AstroFind only logs their size for information). The
+one correction that can still be applied on top is atmospheric refraction (Bennett formula), and
+only when the position was **not** already derived from that catalog plate solution, since such a
+solution already absorbs refraction too, in practice this means Bennett does not run on a typical
+measured position today. The mathematics of WCS projections, PSF fitting, photometry and the ADES
+format is in [Advanced](https://github.com/petrinhu/astrofind/wiki/Advanced) and in
 `docs/technical-reference.md` in the repository.
 
-🇧🇷 As posições são relatadas no referencial ICRF do catálogo de referência: a solução de placa
-já absorve a aberração anual (o AstroFind só a registra para informação), e a única correção
-aplicada por cima é a refração atmosférica (fórmula de Bennett). A matemática das projeções WCS,
-do ajuste de PSF, da fotometria e do formato ADES está em [Advanced](https://github.com/petrinhu/astrofind/wiki/Advanced) e em
+🇧🇷 As posições são relatadas como posições astrométricas ICRF: a solução de placa já absorve a
+aberração anual e a precessão/nutação (o AstroFind só registra o tamanho delas em log, para
+informação). A única correção que ainda pode ser aplicada por cima é a refração atmosférica
+(fórmula de Bennett), e só quando a posição **não** veio dessa solução de plate-solve por
+catálogo, já que tal solução também já absorve a refração; na prática isso significa que Bennett
+não roda sobre uma posição medida típica hoje. A matemática das projeções WCS, do ajuste de PSF,
+da fotometria e do formato ADES está em [Advanced](https://github.com/petrinhu/astrofind/wiki/Advanced) e em
 `docs/technical-reference.md` no repositório.
 
 ---

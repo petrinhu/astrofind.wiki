@@ -14,11 +14,11 @@ português exatamente como o programa mostra. Palavras desconhecidas estão no
 em [Settings](https://github.com/petrinhu/astrofind/wiki/Settings).
 
 > 🇬🇧 **Note on language:** some labels appear **in Portuguese even in the English interface**
-> (for example "Fluxo automático", "Projetos Recentes", "&Fechar Imagens", "✓ Aceitar"). This
+> (for example "Fluxo automático", "✓ Aceitar"). This
 > page quotes them as the program shows them.
 >
 > 🇧🇷 **Nota sobre idioma:** alguns rótulos aparecem **em português mesmo na interface em
-> inglês** (ex.: "Fluxo automático", "Projetos Recentes", "Fechar Imagens", "✓ Aceitar").
+> inglês** (ex.: "Fluxo automático", "✓ Aceitar").
 
 ## Contents / Conteúdo
 
@@ -26,8 +26,8 @@ em [Settings](https://github.com/petrinhu/astrofind/wiki/Settings).
 |---|---|
 | A. Start and files / Início e arquivos | 1 Setup and Settings · 2 Loading images · 3 Multi-HDU, colour, cubes, spectra · 4 Projects · 5 Image parameters and header |
 | B. Viewing / Visualização | 6 Zoom, pan, windows · 7 Display stretch and LUT · 8 Overlays and markings · 9 Histogram, power spectrum, region statistics · 10 Annotate, copy, export |
-| C. Preparing / Preparação | 11 Calibration (dark, flat) · 12 Bad pixels and background · 13 Data Reduction · 14 Import external tables |
-| D. Finding / Busca | 15 Known objects and catalogs · 16 Blink · 17 Moving Object Detection · 18 Stacking · 19 Compare Sessions |
+| C. Preparing / Preparação | 11 Calibration (dark, flat) · 12 Bad pixels and background · 13 Run Data Reduction · 14 Import external tables |
+| D. Finding / Busca | 15 Known objects and catalogs · 16 Blink · 17 Detect Moving Objects · 18 Stacking · 19 Compare Sessions |
 | E. Measuring / Medição | 20 Measuring and verification · 21 What happens in a measurement · 22 Growth and light curves |
 | F. Reporting / Relatório | 23 ADES report and submission |
 | G. Interface | 24 Workflow panel and school mode · 25 Themes, language, panels · 26 Help and About |
@@ -52,10 +52,10 @@ needs your location and an astrometry.net key.
   Connections, Detection, Display, Legacy**. **Reset to Defaults** restores recommended values.
   Tabs with a yellow banner are for advanced users. Details: [Settings](https://github.com/petrinhu/astrofind/wiki/Settings).
 
-> 🇬🇧 ⚠️ **Watch out:** some unit labels do not match what the program really uses: pixel
-> scale is labelled °/px but used as arcsec/px; Minimum FWHM is labelled px but read as
-> arcsec; Time Offset is labelled s; Time Precision is labelled h but means "decimal places of
-> the seconds". Leave these at their defaults unless you know why. See [Settings](https://github.com/petrinhu/astrofind/wiki/Settings).
+> 🇬🇧 💡 **Units:** pixel scale is in ″/px (arcseconds per pixel); Minimum FWHM is in ″
+> (arcseconds); Time Offset is a camera-clock correction in seconds; Time Precision (0–3) is
+> the number of decimal places of the seconds in the report. Leave these at their defaults
+> unless you know why. In 1.1.0 and earlier some of these labels were wrong (°/px, px, h). See [Settings](https://github.com/petrinhu/astrofind/wiki/Settings).
 
 🇧🇷 **Português**
 **O que é:** o assistente da primeira execução e a janela principal de opções.
@@ -69,10 +69,11 @@ relatório, e precisa da sua localização e de uma chave do astrometry.net.
   Exibição, Legado**. **Restaurar padrões** volta aos valores recomendados. Abas com faixa
   amarela são para usuários avançados. Detalhes: [Settings](https://github.com/petrinhu/astrofind/wiki/Settings).
 
-> 🇧🇷 ⚠️ **Atenção:** alguns rótulos de unidade não batem com o que o programa usa de fato: a
-> escala de pixel diz °/px mas é usada como arcseg/px; o FWHM mínimo diz px mas é lido em
-> arcseg; o Deslocamento de tempo diz s; a Precisão de tempo diz h mas significa "casas decimais
-> dos segundos". Deixe nos padrões, a não ser que saiba o motivo. Veja [Settings](https://github.com/petrinhu/astrofind/wiki/Settings).
+> 🇧🇷 💡 **Unidades:** a escala de pixel é em ″/px (segundos de arco por pixel); o FWHM mínimo
+> é em ″ (segundos de arco); o Deslocamento de tempo é uma correção do relógio da câmera em
+> segundos; a Precisão de tempo (0–3) é o número de casas decimais dos segundos no relatório.
+> Deixe nos padrões, a não ser que saiba o motivo. Na 1.1.0 e anteriores alguns desses rótulos
+> estavam errados (°/px, px, h). Veja [Settings](https://github.com/petrinhu/astrofind/wiki/Settings).
 
 ---
 
@@ -84,7 +85,7 @@ relatório, e precisa da sua localização e de uma chave do astrometry.net.
 **What it is:** opening picture files as a **session** (the set of images you work on together).
 **What it's for:** every measurement starts from images of one sky field taken minutes apart.
 **How to do it:**
-1. **File → Load Images...** / **Arquivo → Carregar Imagens...**. Select all frames at once.
+1. **File → Import Images...** / **Arquivo → Importar Imagens...**. Select all frames at once.
 2. Or **File → Open Recent...** / **Arquivo → Abrir Recente...**: lists the last 8 *folders*;
    clicking one loads every supported image in it (archives, BMP, JPEG and PDS4 `.xml` are not
    scanned). **Clear Recent** / **Limpar Recentes** empties the list.
@@ -92,7 +93,7 @@ relatório, e precisa da sua localização e de uma chave do astrometry.net.
    Dropping one file while images are open shows a menu: **Open as Science Image**, **Use as
    Dark Frame**, **Use as Flat Field**, **Cancel**.
 
-Formats (v1.1.0): FITS, SER video (first frame only), XISF (PixInsight), TIFF/PNG (16-bit
+Formats (v1.2.2): FITS, SER video (first frame only), XISF (PixInsight), TIFF/PNG (16-bit
 read directly), BMP, JPEG, **DSLR RAW** (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF and more,
 if the program was built with LibRaw), **NASA PDS3** (`.img`, or `.img` + `.lbl`) and **PDS4**
 (`.xml` label). ZIP is always unpacked; TAR.GZ/BZ2/XZ, 7Z and RAR need libarchive. Details:
@@ -104,16 +105,16 @@ of ✓/⚠ chips above the images (pixel scale, WCS, UTC date/time, saturation, 
 such as pixel scale and location are filled from the first image's header when they are empty.
 
 > 🇬🇧 ⚠️ **Watch out:**
-> - `Ctrl+L` is assigned to both Load Images and Tools → Light Curve…, so the key may do
->   nothing. **Use the menu.**
+> - The shortcut is `Ctrl+L`. (In 1.1.0 and earlier it was also given to Utilities → Light
+>   Curve…, so the key might do nothing; there, use the menu.)
 > - Loading while images are open asks **Acréscimo** (add) or **Novo Projeto** (new project).
->   *Novo Projeto* also resets pixel scale, saturation, location and time offset.
+>   *Novo Projeto* also resets pixel scale, saturation and location (Time Offset is kept).
 > - A session holds at most **20 images**. The message says to raise the limit in Settings, but
 >   there is no such field.
 > - **DSLR RAW:** the time comes from the camera clock and is marked uncertain. The Log warns
 >   "DATE-OBS sem fuso horário e sem TIMESYS — assumido UTC…". Check your camera clock was set
 >   to UTC. A build without LibRaw refuses RAW files with a clear message.
-> - **PDS (mission) images** rarely contain a sky solution: run Data Reduction (item 13).
+> - **PDS (mission) images** rarely contain a sky solution: run Run Data Reduction (item 13).
 
 🇧🇷 **Português**
 **O que é:** abrir arquivos de imagem como uma **sessão** (o conjunto de imagens em que você
@@ -121,7 +122,7 @@ trabalha junto).
 **Para que serve:** toda medição começa com imagens de um campo do céu tiradas com minutos de
 intervalo.
 **Como fazer:**
-1. **Arquivo → Carregar Imagens...**. Selecione todos os quadros de uma vez.
+1. **Arquivo → Importar Imagens...**. Selecione todos os quadros de uma vez.
 2. Ou **Arquivo → Abrir Recente...**: lista as 8 últimas *pastas*; clicar numa carrega toda imagem
    suportada dela (compactados, BMP, JPEG e `.xml` PDS4 não são lidos). **Limpar Recentes** esvazia
    a lista.
@@ -129,7 +130,7 @@ intervalo.
    arquivo com imagens já abertas mostra um menu: **Abrir como imagem científica**, **Usar como
    dark frame**, **Usar como flat field**, **Cancelar**.
 
-Formatos (v1.1.0): FITS, vídeo SER (só o primeiro quadro), XISF (PixInsight), TIFF/PNG (16 bits
+Formatos (v1.2.2): FITS, vídeo SER (só o primeiro quadro), XISF (PixInsight), TIFF/PNG (16 bits
 lidos direto), BMP, JPEG, **RAW de DSLR** (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF e outros,
 se o programa foi compilado com LibRaw), **NASA PDS3** (`.img`, ou `.img` + `.lbl`) e **PDS4**
 (rótulo `.xml`). ZIP é sempre extraído; TAR.GZ/BZ2/XZ, 7Z e RAR precisam da libarchive. Detalhes:
@@ -142,10 +143,11 @@ Configurações como escala de pixel e localização são preenchidas a partir d
 primeira imagem quando estão vazias.
 
 > 🇧🇷 ⚠️ **Atenção:**
-> - `Ctrl+L` está ligado a Carregar Imagens e a Ferramentas → Curva de Luz…, então a tecla pode
->   não fazer nada. **Use o menu.**
+> - O atalho é `Ctrl+L`. (Na 1.1.0 e anteriores ele também estava em Utilitários → Curva de
+>   Luz…, então a tecla podia não fazer nada; lá, use o menu.)
 > - Carregar com imagens abertas pergunta **Acréscimo** (somar) ou **Novo Projeto**. *Novo
->   Projeto* também zera escala de pixel, saturação, localização e deslocamento de tempo.
+>   Projeto* também zera escala de pixel, saturação e localização (o Deslocamento de tempo é
+>   mantido).
 > - Uma sessão aceita no máximo **20 imagens**. A mensagem diz para aumentar o limite nas
 >   Configurações, mas esse campo não existe.
 > - **RAW de DSLR:** a hora vem do relógio da câmera e é marcada como incerta. O Registro avisa
@@ -198,12 +200,12 @@ reloaded from disk (or re-extracted from their archive).
   As...** (`Ctrl+Shift+S`) / **Salvar Projeto Como...**. Default folder `~/projects`.
 - **File → Open Project...** (`Ctrl+O`) / **Arquivo → Abrir Projeto...**. If an image is missing
   it offers **Localizar…**, **Pular**, **Cancelar tudo**.
-- **File → Projetos Recentes**: the last 5 projects.
+- **File → Recent Projects**: the last 5 projects.
 - **File → Close Project** / **Arquivo → Fechar Projeto**: offers to save, then clears everything.
 
-> 🇬🇧 ⚠️ **Watch out:** **File → Reset Files** (`Ctrl+R`), **File → Fechar Imagens** (`Ctrl+W`)
-> and **Windows → Close all Images** clear the whole session **without asking to save**.
-> **Windows → Close all Windows** only closes the windows and keeps the session.
+> 🇬🇧 ⚠️ **Watch out:** **File → Reset Session Files** (`Ctrl+R`), **File → Close Loaded Images** (`Ctrl+W`)
+> and **Window → Close Every Open Image** clear the whole session **without asking to save**.
+> **Window → Close Every Window** only closes the windows and keeps the session.
 
 🇧🇷 **Português**
 **O que é:** um arquivo de projeto `.gus` guarda sua sessão: caminhos das imagens, soluções de
@@ -218,9 +220,9 @@ guardados**; as imagens são recarregadas do disco (ou extraídas de novo do com
 - **Arquivo → Projetos Recentes**: os 5 últimos projetos.
 - **Arquivo → Fechar Projeto**: oferece salvar e depois limpa tudo.
 
-> 🇧🇷 ⚠️ **Atenção:** **Arquivo → Resetar Arquivos** (`Ctrl+R`), **Arquivo → Fechar Imagens**
-> (`Ctrl+W`) e **Janelas → Fechar todas as Imagens** limpam a sessão inteira **sem perguntar se
-> quer salvar**. **Janelas → Fechar todas as Janelas** só fecha as janelas e mantém a sessão.
+> 🇧🇷 ⚠️ **Atenção:** **Arquivo → Limpar Arquivos da Sessão** (`Ctrl+R`), **Arquivo → Fechar Imagens**
+> (`Ctrl+W`) e **Janela → Fechar Todas as Imagens Abertas** limpam a sessão inteira **sem perguntar se
+> quer salvar**. **Janela → Fechar Todas as Janelas** só fecha as janelas e mantém a sessão.
 
 ---
 
@@ -233,10 +235,10 @@ guardados**; as imagens são recarregadas do disco (ou extraídas de novo do com
 **What it's for:** checking or fixing wrong metadata (for example a missing time or pixel scale)
 before measuring.
 **How to do it:**
-- **Images → Display Header...** / **Imagens → Exibir Cabeçalho...** (or right-click →
+- **Image Tools → View FITS Header...** / **Ferramentas de Imagem → Ver Cabeçalho FITS...** (or right-click →
   **FITS Header…** / **Cabeçalho FITS…**): read-only. It shows nothing for files that are not
   FITS (RAW, PDS3, SER…).
-- **Images → Edit Image Parameters...** / **Imagens → Editar Parâmetros da Imagem...**: object
+- **Image Tools → Edit Image Settings...** / **Ferramentas de Imagem → Editar Configurações da Imagem...**: object
   name, filter, observer, telescope, RA/Dec, Julian Date of mid-exposure, exposure time, plate
   scale, gain, saturation.
 
@@ -245,9 +247,9 @@ before measuring.
 **Para que serve:** conferir ou corrigir metadados errados (ex.: hora ou escala de pixel
 faltando) antes de medir.
 **Como fazer:**
-- **Imagens → Exibir Cabeçalho...** (ou clique direito → **Cabeçalho FITS…**): só leitura. Não
+- **Ferramentas de Imagem → Ver Cabeçalho FITS...** (ou clique direito → **Cabeçalho FITS…**): só leitura. Não
   mostra nada para arquivos que não são FITS (RAW, PDS3, SER…).
-- **Imagens → Editar Parâmetros da Imagem...**: nome do objeto, filtro, observador, telescópio,
+- **Ferramentas de Imagem → Editar Configurações da Imagem...**: nome do objeto, filtro, observador, telescópio,
   AR/Dec, Data Juliana do meio da exposição, tempo de exposição, escala de placa, ganho,
   saturação.
 
@@ -265,16 +267,16 @@ faltando) antes de medir.
 **How to do it:**
 - Mouse wheel zooms around the cursor. Drag with the left or middle button to move (pan).
   Arrow keys also pan.
-- **Images → Zoom In** (`Ctrl++`, `+`) / **Imagens → Ampliar Mais**; **Zoom Out** (`Ctrl+-`, `-`)
-  / **Ampliar Menos**; **Fit Window Size** (`Ctrl+F`, `0`) / **Ajustar ao Tamanho da Janela**.
-- **Images → Invert Display** (`Ctrl+I`) / **Inverter Exibição**: black stars on white.
-- **Images → Flip Horizontal / Flip Vertical** / **Espelhar na Horizontal / na Vertical**: mirror
+- **Image Tools → Zoom In** (`Ctrl++`, `+`) / **Ferramentas de Imagem → Ampliar Mais**; **Zoom Out** (`Ctrl+-`, `-`)
+  / **Ampliar Menos**; **Fit to Window** (`Ctrl+F`, `0`) / **Ajustar à Janela**.
+- **Image Tools → Invert Colors** (`Ctrl+I`) / **Inverter Cores**: black stars on white.
+- **Image Tools → Flip Horizontal / Flip Vertical** / **Espelhar na Horizontal / na Vertical**: mirror
   the view, to match a chart with another orientation.
-- **Images → Magnifying Glass** (`Ctrl+G`) / **Imagens → Lupa**: an enlarged view under the
+- **Image Tools → Magnifier Tool** (`Ctrl+G`) / **Ferramentas de Imagem → Ferramenta Lupa**: an enlarged view under the
   cursor.
-- **Windows → Tile Windows / Cascade Windows / Arrange all Windows** / **Janelas → Organizar em
-  Grade / Cascata de Janelas / Organizar todas as Janelas**. Click a thumbnail in the Images bar
-  to bring that image forward.
+- **Window → Arrange Windows Side by Side / Stack Windows Diagonally / Auto-Arrange Windows** /
+  **Janela → Organizar Janelas Lado a Lado / Empilhar Janelas na Diagonal / Organizar
+  Automaticamente**. Click a thumbnail in the Images bar to bring that image forward.
 - The status bar shows the pixel value and RA/Dec (decimal degrees) under the cursor.
 
 🇧🇷 **Português**
@@ -283,13 +285,13 @@ faltando) antes de medir.
 **Como fazer:**
 - A roda do mouse dá zoom em torno do cursor. Arraste com o botão esquerdo ou do meio para mover.
   As setas do teclado também movem.
-- **Imagens → Ampliar Mais** (`Ctrl++`, `+`); **Ampliar Menos** (`Ctrl+-`, `-`); **Ajustar ao
-  Tamanho da Janela** (`Ctrl+F`, `0`).
-- **Imagens → Inverter Exibição** (`Ctrl+I`): estrelas pretas em fundo branco.
-- **Imagens → Espelhar na Horizontal / Espelhar na Vertical**: espelham a visualização, para
+- **Ferramentas de Imagem → Ampliar Mais** (`Ctrl++`, `+`); **Ampliar Menos** (`Ctrl+-`, `-`); **Ajustar à
+  Janela** (`Ctrl+F`, `0`).
+- **Ferramentas de Imagem → Inverter Cores** (`Ctrl+I`): estrelas pretas em fundo branco.
+- **Ferramentas de Imagem → Espelhar na Horizontal / Espelhar na Vertical**: espelham a visualização, para
   bater com uma carta de outra orientação.
-- **Imagens → Lupa** (`Ctrl+G`): uma visão ampliada sob o cursor.
-- **Janelas → Organizar em Grade / Cascata de Janelas / Organizar todas as Janelas**. Clique numa
+- **Ferramentas de Imagem → Ferramenta Lupa** (`Ctrl+G`): uma visão ampliada sob o cursor.
+- **Janela → Organizar Janelas Lado a Lado / Empilhar Janelas na Diagonal / Organizar Automaticamente**. Clique numa
   miniatura na barra Imagens para trazer aquela imagem para frente.
 - A barra de status mostra o valor do pixel e AR/Dec (graus decimais) sob o cursor.
 
@@ -304,7 +306,7 @@ faltando) antes de medir.
 used; a **LUT** (look-up table) paints brightness with colours.
 **What it's for:** making faint stars and asteroids visible. It never changes the data used for
 measurement.
-**How to do it:** **Images → Background and Range...** / **Imagens → Fundo e Intervalo...** (or
+**How to do it:** **Image Tools → Adjust Black Point and Contrast…** / **Ferramentas de Imagem → Ajustar Ponto Preto e Contraste…** (or
 the Display toolbar). In the window:
 - Sliders **Background (min)** / **Fundo (mín)** and **Range (max)** / **Intervalo (máx)**, with
   a histogram preview.
@@ -321,7 +323,7 @@ Pixels with no value (**NaN**) are always drawn in **magenta**.
 curva usada; uma **LUT** (tabela de cores) pinta o brilho com cores.
 **Para que serve:** deixar visíveis estrelas e asteroides fracos. Nunca muda os dados usados na
 medição.
-**Como fazer:** **Imagens → Fundo e Intervalo...** (ou a barra Exibição). Na janela:
+**Como fazer:** **Ferramentas de Imagem → Ajustar Ponto Preto e Contraste...** (ou a barra Exibição). Na janela:
 - Controles **Fundo (mín)** e **Intervalo (máx)**, com prévia do histograma.
 - **⟳ Auto**: níveis automáticos a partir do ruído do céu.
 - "Função de transferência": Linear, Logarítmica, Raiz Quadrada (Sqrt), Asinh, Equalização de
@@ -344,9 +346,9 @@ cross = catalog reference star; green circle = known asteroid (light blue = plan
 comet); "Cand #N" = automatic candidate; red = selected item.
 **What it's for:** seeing at a glance what AstroFind found.
 **How to do it:**
-- **Images → Select Markings...** / **Imagens → Selecionar Marcações...**: choose which types to
+- **Image Tools → Choose Marker Display…** / **Ferramentas de Imagem → Escolher Exibição de Marcadores…**: choose which types to
   show (detected stars, catalog stars, known objects, object labels). Applies to all windows.
-- **Tools → Ecliptic / Galactic Overlay** (`Ctrl+E`) / **Ferramentas → Sobreposição Eclíptica /
+- **Utilities → Ecliptic / Galactic Overlay** (`Ctrl+E`) / **Utilitários → Sobreposição Eclíptica /
   Galáctica**: draws the **ecliptic** (the Sun's path, where most asteroids are) and the plane of
   the Milky Way. If the field is within 15° of the Milky Way, a badge warns
   "Plano galáctico — alta extinção interestelar": many stars and dust make the work harder.
@@ -361,9 +363,9 @@ sobrepostas); cruz amarela = estrela de referência do catálogo; círculo verde
 selecionado.
 **Para que serve:** ver de relance o que o AstroFind achou.
 **Como fazer:**
-- **Imagens → Selecionar Marcações...**: escolha que tipos mostrar (estrelas detectadas, estrelas
+- **Ferramentas de Imagem → Escolher Exibição de Marcadores...**: escolha que tipos mostrar (estrelas detectadas, estrelas
   do catálogo, objetos conhecidos, rótulos). Vale para todas as janelas.
-- **Ferramentas → Sobreposição Eclíptica / Galáctica** (`Ctrl+E`): desenha a **eclíptica** (o
+- **Utilitários → Sobreposição Eclíptica / Galáctica** (`Ctrl+E`): desenha a **eclíptica** (o
   caminho do Sol, onde está a maioria dos asteroides) e o plano da Via Láctea. Se o campo estiver
   a menos de 15° da Via Láctea, um selo avisa "Plano galáctico — alta extinção interestelar":
   muitas estrelas e poeira dificultam o trabalho.
@@ -388,7 +390,7 @@ numbers for a rectangle you draw.
 - Right-click the image → **Show Histogram** / **Exibir Histograma**.
 - Right-click → **Show Power Spectrum** / **Mostrar Espectro de Potência** (large images are
   reduced to 1024 px for speed).
-- **Images → Region Statistics** (`Ctrl+Shift+R`) / **Imagens → Estatísticas de Região**: drag a
+- **Image Tools → Region Statistics** (`Ctrl+Shift+R`) / **Ferramentas de Imagem → Estatísticas de Região**: drag a
   rectangle; `Esc` cancels.
 
 🇧🇷 **Português**
@@ -401,7 +403,7 @@ uma curva de sino ao céu (dando o nível do céu μ e o ruído σ). O **espectr
 - Clique direito na imagem → **Exibir Histograma**.
 - Clique direito → **Mostrar Espectro de Potência** (imagens grandes são reduzidas a 1024 px para
   ficar rápido).
-- **Imagens → Estatísticas de Região** (`Ctrl+Shift+R`): arraste um retângulo; `Esc` cancela.
+- **Ferramentas de Imagem → Estatísticas de Região** (`Ctrl+Shift+R`): arraste um retângulo; `Esc` cancela.
 
 ---
 
@@ -417,10 +419,10 @@ uma curva de sino ao céu (dando o nível do céu μ e o ruído σ). O **espectr
   it is drawn in magenta. **Edit → Select Tool** (`S`) / **Ferramenta Seleção** returns to normal.
 - **Edit → Copy Image** (`Ctrl+C`) / **Editar → Copiar Imagem**: copies the image window to the
   clipboard.
-- **File → Export Image to...** / **Arquivo → Exportar Imagem como...** → **JPEG / PNG / BMP…**,
+- **File → Export Image As...** / **Arquivo → Exportar Imagem Como...** → **JPEG / PNG / BMP…**,
   **JPEG (quick)…** or **PNG…** (also right-click → **Export as JPEG/PNG…**). Saves the image as
   displayed.
-- **File → Save as FITS...** / **Salvar como FITS...** and **File → Save all FITS** / **Salvar
+- **File → Save FITS Copy...** / **Salvar Cópia em FITS...** and **File → Save all FITS** / **Salvar
   todos como FITS**: write copies named `<name>_wcs.fits`, including the sky solution (WCS) when
   the image is solved. Use this to reuse the solution in other programs.
 
@@ -431,9 +433,9 @@ uma curva de sino ao céu (dando o nível do céu μ e o ruído σ). O **espectr
 - **Editar → Ferramenta Anotação** (`N`): clique e digite o texto; ele é desenhado em magenta.
   **Editar → Ferramenta Seleção** (`S`) volta ao normal.
 - **Editar → Copiar Imagem** (`Ctrl+C`): copia a janela da imagem para a área de transferência.
-- **Arquivo → Exportar Imagem como...** → **JPEG / PNG / BMP…**, **JPEG (rápido)…** ou **PNG…**
+- **Arquivo → Exportar Imagem Como...** → **JPEG / PNG / BMP…**, **JPEG (rápido)…** ou **PNG…**
   (também clique direito → **Exportar como JPEG/PNG…**). Salva a imagem como está na tela.
-- **Arquivo → Salvar como FITS...** e **Arquivo → Salvar todos como FITS**: gravam cópias
+- **Arquivo → Salvar Cópia em FITS...** e **Arquivo → Salvar todos como FITS**: gravam cópias
   chamadas `<nome>_wcs.fits`, com a solução de céu (WCS) quando a imagem está resolvida. Use para
   aproveitar a solução em outros programas.
 
@@ -458,11 +460,11 @@ AstroFind has no separate bias frame step.
 measurements. Skip it if your images are already calibrated (common for campaign or mission
 data).
 **How to do it:**
-- **File → Load Dark Frame...** / **Arquivo → Carregar Dark Frame...** and **File → Load Flat
-  Field...** / **Carregar Flat Field...** (FITS only). The **Calibration** panel appears.
+- **File → Use Dark Frame for Calibration…** / **Arquivo → Usar Dark de Calibração...** and **File → Use Flat
+  Field for Calibration…** / **Usar Flat de Calibração...** (FITS only). The **Calibration** panel appears.
 - **File → Calibration Wizard…** / **Arquivo → Assistente de Calibração…**: Step 1 Dark, Step 2
   Flat, Step 3 Apply. If "Apply calibration to currently loaded images now" is unticked, the frames
-  are applied at the next Data Reduction.
+  are applied the next time you run Data Reduction.
 - In the **Calibration** panel: **Load…**, **Build Master…** (combine ≥ 2 frames by Average or
   Median), **Clear**, and **Apply to All Images**.
 - Right-click one image → **Apply Dark Frame…** / **Apply Flat Field…** for that image only.
@@ -483,7 +485,7 @@ O AstroFind não tem uma etapa separada de bias.
 **Para que serve:** sem calibração, defeitos podem parecer estrelas ou estragar a medição de
 brilho. Pule se suas imagens já vêm calibradas (comum em dados de campanha ou de missões).
 **Como fazer:**
-- **Arquivo → Carregar Dark Frame...** e **Arquivo → Carregar Flat Field...** (só FITS). O painel
+- **Arquivo → Usar Dark de Calibração...** e **Arquivo → Usar Flat de Calibração...** (só FITS). O painel
   **Calibração** aparece.
 - **Arquivo → Assistente de Calibração…**: Etapa 1 Dark, Etapa 2 Flat, Etapa 3 Aplicar. Se
   "Aplicar calibração às imagens carregadas agora" estiver desmarcado, os frames são aplicados na
@@ -502,7 +504,7 @@ brilho. Pule se suas imagens já vêm calibradas (comum em dados de campanha ou 
 🟡 Intermediate / Intermediário
 
 🇬🇧 **English**
-**What it is:** two clean-up steps inside Data Reduction. **Bad-pixel correction** replaces
+**What it is:** two clean-up steps inside Run Data Reduction. **Bad-pixel correction** replaces
 "hot" pixels (stuck bright) with the median of their neighbours. **Background subtraction**
 removes a smooth sky glow or gradient.
 **What it's for:** hot pixels can be detected as false stars or false moving objects; gradients
@@ -536,8 +538,8 @@ blended sources), then **plate solving**: matching the stars to the sky to get a
 formula from pixel to RA/Dec).
 **What it's for:** without a WCS no sky position can be measured.
 **How to do it:**
-1. **Astrometry → Data Reduction...** (`Ctrl+A`) / **Astrometria → Redução de Dados...**.
-2. To cancel: **Astrometry → Stop Data Reduction** (`Ctrl+.`) / **Parar Redução de Dados**.
+1. **Astrometry Tools → Run Data Reduction...** (`Ctrl+A`) / **Ferramentas de Astrometria → Executar Redução de Dados...**.
+2. To cancel: **Astrometry Tools → Stop Data Reduction** (`Ctrl+.`) / **Parar Redução de Dados**.
 3. Choose the solver in **Settings → Connections → Backend**: "astrometry.net (online)" (default,
    needs a free API key) or "ASTAP (local, offline)" (needs the separate ASTAP program and its
    path in "Executável ASTAP").
@@ -546,7 +548,7 @@ formula from pixel to RA/Dec).
   ignorado").
 - If the location is not set, a warning "Localização não configurada" offers to open Settings.
 - "Save WCS back to FITS file after plate solve" (Settings → Connections) writes the solution
-  **into your original file**. Off by default. File → Save as FITS... is the safer option.
+  **into your original file**. Off by default. File → Save FITS Copy... is the safer option.
 - Supported sky projections read from the header: TAN, SIN, ARC, STG, CAR, MER, GLS/SFL, AIT.
 - Detection options (threshold, streak elongation, minimum SNR): **Settings → Detection**.
 
@@ -561,8 +563,8 @@ marcando também traços e fontes blendadas) e depois **plate solving**: casar a
 para obter um **WCS** (a fórmula de pixel para AR/Dec).
 **Para que serve:** sem WCS não dá para medir posição no céu.
 **Como fazer:**
-1. **Astrometria → Redução de Dados...** (`Ctrl+A`).
-2. Para cancelar: **Astrometria → Parar Redução de Dados** (`Ctrl+.`).
+1. **Ferramentas de Astrometria → Executar Redução de Dados...** (`Ctrl+A`).
+2. Para cancelar: **Ferramentas de Astrometria → Parar Redução de Dados** (`Ctrl+.`).
 3. Escolha o resolvedor em **Configurações → Conexões → Backend**: "astrometry.net (online)"
    (padrão, precisa de chave de API gratuita) ou "ASTAP (local, offline)" (precisa do programa
    ASTAP à parte e do caminho em "Executável ASTAP").
@@ -571,7 +573,7 @@ para obter um **WCS** (a fórmula de pixel para AR/Dec).
 - Se a localização não estiver configurada, o aviso "Localização não configurada" oferece abrir
   as Configurações.
 - "Salvar WCS no arquivo FITS após solução de campo" (Configurações → Conexões) grava a solução
-  **no seu arquivo original**. Desligado por padrão. Arquivo → Salvar como FITS... é mais seguro.
+  **no seu arquivo original**. Desligado por padrão. Arquivo → Salvar Cópia em FITS... é mais seguro.
 - Projeções de céu lidas do cabeçalho: TAN, SIN, ARC, STG, CAR, MER, GLS/SFL, AIT.
 - Opções de detecção (limiar, alongamento de traço, SNR mínimo): **Configurações → Detecção**.
 
@@ -591,9 +593,9 @@ limpa).
 inside a FITS file).
 **What it's for:** reusing a DAOPHOT, SExtractor, IRAF or Astropy reduction instead of AstroFind's
 own detection.
-**How to do it:** with an image active, **Astrometry → Import Detected Stars
-(DAOPHOT/SExtractor)…** or **Astrometry → Import Reduction Table (IRAF/Astropy)…** /
-**Astrometria → Importar Estrelas Detectadas (DAOPHOT/SExtractor)…** / **Importar Tabela de
+**How to do it:** with an image active, **Astrometry Tools → Import Detected Stars
+(DAOPHOT/SExtractor)…** or **Astrometry Tools → Import Reduction Table (IRAF/Astropy)…** /
+**Ferramentas de Astrometria → Importar Estrelas Detectadas (DAOPHOT/SExtractor)…** / **Importar Tabela de
 Redução (IRAF/Astropy)…**. The stars replace the active image's detected stars; rows with RA/Dec
 count as matched.
 
@@ -602,8 +604,8 @@ count as matched.
 **BINTABLE** (uma tabela dentro de um arquivo FITS).
 **Para que serve:** reaproveitar uma redução do DAOPHOT, SExtractor, IRAF ou Astropy no lugar da
 detecção do AstroFind.
-**Como fazer:** com uma imagem ativa, **Astrometria → Importar Estrelas Detectadas
-(DAOPHOT/SExtractor)…** ou **Astrometria → Importar Tabela de Redução (IRAF/Astropy)…**. As
+**Como fazer:** com uma imagem ativa, **Ferramentas de Astrometria → Importar Estrelas Detectadas
+(DAOPHOT/SExtractor)…** ou **Ferramentas de Astrometria → Importar Tabela de Redução (IRAF/Astropy)…**. As
 estrelas substituem as detectadas da imagem ativa; linhas com AR/Dec contam como casadas.
 
 ---
@@ -615,8 +617,7 @@ estrelas substituem as detectadas da imagem ativa; linhas com AR/Dec contam como
 🟢 Beginner / Iniciante (🟡 for MPCOrb and Horizons / 🟡 em MPCOrb e Horizons)
 
 🇬🇧 **English**
-**What it is:** **Tools → Known Object Overlay** (`Ctrl+K`) / **Ferramentas → Sobreposição de
-Objetos Conhecidos** does two things for the field:
+**What it is:** **Utilities → Show Known Objects** (`Ctrl+K`) / **Utilitários → Mostrar Objetos Conhecidos** does two things for the field:
 - downloads **reference stars** from a **catalog** (a precise star list): UCAC4 (default) or
   Gaia DR3 from VizieR, or a local FITS catalog for offline use. They are used for the position
   and magnitude of your measurements, and give the "WCS RMS" (accuracy) in the Log;
@@ -625,11 +626,11 @@ Objetos Conhecidos** does two things for the field:
 
 **What it's for:** telling a new object from a known one, and calibrating positions.
 **How to do it:**
-- Run Ctrl+K after Data Reduction. Catalog choice: **Settings → Connections** ("Catalog",
+- Run Ctrl+K after Run Data Reduction. Catalog choice: **Settings → Connections** ("Catalog",
   "Source", "Local catalog"). Magnitude limits: **Settings → Detection**.
-- **Internet → Download MPCOrb** / **Internet → Baixar MPCOrb**: the full asteroid list
+- **Internet → Download MPCOrb Database** / **Internet → Baixar Banco MPCOrb**: the full asteroid list
   (about 200 MB; the status tip says ~500 MB, the confirmation dialog 200 MB). **Internet →
-  Update MPCOrb** / **Atualizar MPCOrb** adds new objects from the daily file. **File → Reload
+  Update MPCOrb Database** / **Atualizar Banco MPCOrb** adds new objects from the daily file. **File → Reload
   MPCOrb** / **Arquivo → Recarregar MPCOrb** reloads the file from disk.
 - **Internet → Query Horizons…** / **Internet → Consultar Horizons…**: type a target (e.g. `433`,
   `Eros`, `2023 DW`), click **Query**, then **Add to Overlay** to mark it on every image.
@@ -640,7 +641,7 @@ Objetos Conhecidos** does two things for the field:
 > the tooltip of "Estrela Guia" always says UCAC4, even when Gaia DR3 is selected.
 
 🇧🇷 **Português**
-**O que é:** **Ferramentas → Sobreposição de Objetos Conhecidos** (`Ctrl+K`) faz duas coisas no
+**O que é:** **Utilitários → Mostrar Objetos Conhecidos** (`Ctrl+K`) faz duas coisas no
 campo:
 - baixa **estrelas de referência** de um **catálogo** (lista precisa de estrelas): UCAC4 (padrão)
   ou Gaia DR3 do VizieR, ou um catálogo FITS local para uso offline. Elas servem para a posição e
@@ -652,8 +653,8 @@ campo:
 **Como fazer:**
 - Rode Ctrl+K depois da Redução de Dados. Escolha do catálogo: **Configurações → Conexões**
   ("Catálogo", "Fonte", "Catálogo local"). Limites de magnitude: **Configurações → Detecção**.
-- **Internet → Baixar MPCOrb**: a lista completa de asteroides (cerca de 200 MB; a dica da barra
-  de status diz ~500 MB, a confirmação diz 200 MB). **Internet → Atualizar MPCOrb** acrescenta
+- **Internet → Baixar Banco MPCOrb**: a lista completa de asteroides (cerca de 200 MB; a dica da barra
+  de status diz ~500 MB, a confirmação diz 200 MB). **Internet → Atualizar Banco MPCOrb** acrescenta
   objetos novos do arquivo diário. **Arquivo → Recarregar MPCOrb** relê o arquivo do disco.
 - **Internet → Consultar Horizons…**: digite um alvo (ex.: `433`, `Eros`, `2023 DW`), clique em
   **Consultar** e depois em **Adicionar à Sobreposição** para marcá-lo em todas as imagens.
@@ -673,8 +674,8 @@ campo:
 **What it is:** showing the images one after another in the same place.
 **What it's for:** the eye easily spots a dot that jumps while stars stay still. This is the
 classic way to find asteroids.
-**How to do it:** **Tools → Blink Images** (`Ctrl+B`) / **Ferramentas → Piscar Imagens** (needs ≥ 2
-images). **Tools → Stop Blinking** (`Ctrl+F9`) / **Parar Piscar** closes it.
+**How to do it:** **Utilities → Begin Blink Mode** (`Ctrl+B`) / **Utilitários → Ativar Modo de Piscagem** (needs ≥ 2
+images). **Utilities → End Blink Mode** (`Ctrl+F9`) / **Encerrar Modo de Piscagem** closes it.
 - In the Blink View: `Space` play/pause, `←`/`→` previous/next, `Esc` stop, `+`/`-`/`0` zoom.
 - Bottom bar: `◀ ⏸ ▶`, **■ Stop**, **Sharpen** (Off → USM → LoG: unsharp mask and Laplacian
   filters that make faint dots stand out), **Speed** slider (50–2000 ms), and 4 thumbnails.
@@ -687,8 +688,8 @@ images). **Tools → Stop Blinking** (`Ctrl+F9`) / **Parar Piscar** closes it.
 **O que é:** mostrar as imagens uma depois da outra no mesmo lugar.
 **Para que serve:** o olho percebe fácil um ponto que pula enquanto as estrelas ficam paradas. É
 o jeito clássico de achar asteroides.
-**Como fazer:** **Ferramentas → Piscar Imagens** (`Ctrl+B`) (precisa de ≥ 2 imagens).
-**Ferramentas → Parar Piscar** (`Ctrl+F9`) fecha.
+**Como fazer:** **Utilitários → Ativar Modo de Piscagem** (`Ctrl+B`) (precisa de ≥ 2 imagens).
+**Utilitários → Encerrar Modo de Piscagem** (`Ctrl+F9`) fecha.
 - Na Visão de piscar: `Espaço` toca/pausa, `←`/`→` anterior/seguinte, `Esc` para, `+`/`-`/`0`
   zoom.
 - Barra de baixo: `◀ ⏸ ▶`, **■ Parar**, **Nitidez** (Desativado → USM → LoG: filtros de máscara
@@ -701,7 +702,7 @@ o jeito clássico de achar asteroides.
 
 ---
 
-## 17. Moving Object Detection (MOD) / Detecção de Objetos em Movimento (MOD)
+## 17. Detect Moving Objects (MOD) / Detectar Objetos em Movimento (MOD)
 
 🟡 Intermediate / Intermediário
 
@@ -709,8 +710,8 @@ o jeito clássico de achar asteroides.
 **What it is:** an automatic search. It links detected sources that move in a straight line at a
 steady rate across the frames (a **tracklet**).
 **What it's for:** finding faint or easy-to-miss candidates in many images.
-**How to do it:** after Data Reduction, **Astrometry → Moving Object Detection...** (`Ctrl+M`) /
-**Astrometria → Detecção de Objetos em Movimento...**. There is no options dialog: it keeps
+**How to do it:** after Run Data Reduction, **Astrometry Tools → Detect Moving Objects...** (`Ctrl+M`) /
+**Ferramentas de Astrometria → Detectar Objetos em Movimento...**. There is no options dialog: it keeps
 tracks seen in ≥ 3 frames with SNR ≥ "MOD min. SNR" (**Settings → Detection**, default 5). A box
 lists the candidates (motion dx, dy in px/frame, SNR, frames) and they are marked "Cand #N".
 Always **confirm a candidate by blinking** before measuring it.
@@ -719,7 +720,7 @@ Always **confirm a candidate by blinking** before measuring it.
 **O que é:** uma busca automática. Liga fontes detectadas que se movem em linha reta, em ritmo
 constante, entre os quadros (um **tracklet**).
 **Para que serve:** achar candidatos fracos ou fáceis de perder em muitas imagens.
-**Como fazer:** depois da Redução de Dados, **Astrometria → Detecção de Objetos em
+**Como fazer:** depois da Redução de Dados, **Ferramentas de Astrometria → Detectar Objetos em
 Movimento...** (`Ctrl+M`). Não há janela de opções: ele mantém trilhas vistas em ≥ 3 quadros com
 SNR ≥ "MOD SNR mín." (**Configurações → Detecção**, padrão 5). Uma caixa lista os candidatos
 (movimento dx, dy em px/quadro, SNR, quadros) e eles são marcados "Cand #N". Sempre **confirme um
@@ -737,9 +738,9 @@ candidato piscando** antes de medir.
 one sharp dot while the stars trail.
 **What it's for:** more signal than noise (**SNR**), so objects too faint for one image appear.
 **How to do it:**
-- **Images → Re-Stack Images** / **Imagens → Re-empilhar Imagens**: choose the method. Images are
+- **Image Tools → Rebuild Stack** / **Ferramentas de Imagem → Reconstruir Empilhamento**: choose the method. Images are
   aligned on their stars (or by FFT if stars are missing). Opens `stacked.fits`.
-- **Astrometry → Stack Images...** (`Ctrl+T`) / **Astrometria → Empilhar Imagens...**: this is
+- **Astrometry Tools → Stack Images...** (`Ctrl+T`) / **Ferramentas de Astrometria → Empilhar Imagens...**: this is
   Track & Stack. Type the motion **dX/frame** and **dY/frame** in pixels (e.g. from a MOD
   candidate or Horizons), then the method. Opens `track_stacked.fits`.
 
@@ -750,9 +751,9 @@ ponto nítido enquanto as estrelas viram rastros.
 **Para que serve:** mais sinal que ruído (**SNR**), revelando objetos fracos demais para uma
 imagem só.
 **Como fazer:**
-- **Imagens → Re-empilhar Imagens**: escolha o método. As imagens são alinhadas pelas estrelas
+- **Ferramentas de Imagem → Reconstruir Empilhamento**: escolha o método. As imagens são alinhadas pelas estrelas
   (ou por FFT se faltarem estrelas). Abre `stacked.fits`.
-- **Astrometria → Empilhar Imagens...** (`Ctrl+T`): este é o Track & Stack. Digite o movimento
+- **Ferramentas de Astrometria → Empilhar Imagens...** (`Ctrl+T`): este é o Track & Stack. Digite o movimento
   **dX/frame** e **dY/frame** em pixels (ex.: de um candidato do MOD ou do Horizons) e depois o
   método. Abre `track_stacked.fits`.
 
@@ -766,7 +767,7 @@ imagem só.
 **What it is:** subtracting a reference image of the same field from your images; what remains
 (the **residual**) is what changed.
 **What it's for:** finding new or moving objects against an older image.
-**How to do it:** **Tools → Compare Sessions…** (`Ctrl+Shift+C`) / **Ferramentas → Comparar
+**How to do it:** **Utilities → Compare Sessions…** (`Ctrl+Shift+C`) / **Utilitários → Comparar
 Sessões…**: pick a reference FITS file or folder (**Browse…**), set the detection threshold,
 click **Compare**. A "Residual" window opens and the result line gives the number of residual
 sources and the method ("WCS warp" or "direct subtraction").
@@ -775,10 +776,10 @@ sources and the method ("WCS warp" or "direct subtraction").
 **O que é:** subtrair das suas imagens uma imagem de referência do mesmo campo; o que sobra (o
 **resíduo**) é o que mudou.
 **Para que serve:** achar objetos novos ou em movimento comparando com uma imagem mais antiga.
-**Como fazer:** **Ferramentas → Comparar Sessões…** (`Ctrl+Shift+C`): escolha um FITS ou pasta de
-referência (**Browse…**), ajuste o limiar de detecção e clique em **Compare**. Abre uma janela
-"Residual" e a linha de resultado dá o número de fontes residuais e o método ("WCS warp" ou
-"direct subtraction").
+**Como fazer:** **Utilitários → Comparar Sessões…** (`Ctrl+Shift+C`): escolha um FITS ou pasta de
+referência (**Procurar…**), ajuste o limiar de detecção e clique em **Comparar**. Abre uma janela
+"Residual" e a linha de resultado dá o número de fontes residuais e o método ("distorção WCS" ou
+"subtração direta").
 
 ---
 
@@ -802,13 +803,13 @@ referência (**Browse…**), ajuste o limiar de detecção e clique em **Compare
 3. **✓ Aceitar** (window stays open), **✓ Aceitar e Fechar**, or **✗ Rejeitar**.
 4. Repeat on every image.
 
-The **Observations** panel (also **Windows → View Observations** or **File → View Photometry
-File**) lists `#`, Object, RA, Dec, Mag, Band, FWHM", SNR, Airmass, JD, Image. Double-click
+The **Observations** panel (also **Window → View Observations** or **File → Show Photometry
+Results**) lists `#`, Object, RA, Dec, Mag, Band, FWHM", SNR, Airmass, JD, Image. Double-click
 **Object** or **Band** to edit them. **Edit → Undo** (`Ctrl+Z`) / **Redo** (`Ctrl+Shift+Z`)
 work on accepted measurements.
 
 > 🇬🇧 ⚠️ **Watch out:** the **Remove** button in the Observations panel cannot be undone.
-> "File → View Photometry File" does not open a file: it only shows this panel.
+> "File → Show Photometry Results" does not open a file: it only shows this panel.
 
 🇧🇷 **Português**
 **O que é:** clicar num objeto para registrar posição, horário e brilho: uma **observação**.
@@ -824,13 +825,13 @@ work on accepted measurements.
 3. **✓ Aceitar** (a janela fica aberta), **✓ Aceitar e Fechar** ou **✗ Rejeitar**.
 4. Repita em todas as imagens.
 
-O painel **Observações** (também **Janelas → Exibir observações** ou **Arquivo → Ver Arquivo de
-Fotometria**) lista `#`, Object, RA, Dec, Mag, Band, FWHM", SNR, Airmass, JD, Image. Dê duplo
+O painel **Observações** (também **Janela → Exibir observações** ou **Arquivo → Mostrar
+Resultados de Fotometria**) lista `#`, Object, RA, Dec, Mag, Band, FWHM", SNR, Airmass, JD, Image. Dê duplo
 clique em **Object** ou **Band** para editar. **Editar → Desfazer** (`Ctrl+Z`) / **Refazer**
 (`Ctrl+Shift+Z`) valem para medições aceitas.
 
 > 🇧🇷 ⚠️ **Atenção:** o botão **Remover** do painel Observações não pode ser desfeito. "Arquivo →
-> Ver Arquivo de Fotometria" não abre arquivo: só mostra este painel. Os títulos das colunas
+> Mostrar Resultados de Fotometria" não abre arquivo: só mostra este painel. Os títulos das colunas
 > ficam em inglês.
 
 ---
@@ -845,8 +846,12 @@ one.
 1. **Centroid:** an elliptical Gaussian **PSF** (the shape of a star's light) is fitted
    (Levenberg–Marquardt method) to find the exact centre.
 2. **Sky position** from the WCS.
-3. **Atmospheric refraction** (the air bends light, about 1–2′ at 30° altitude, more near the horizon) is corrected
-   for ground-based images. Skipped for space telescopes and below 1° altitude.
+3. **Atmospheric refraction** (the air bends light, about 1-2' at 30° altitude, more near the
+   horizon) is corrected only for a ground-based position that did **not** already come from a
+   catalog plate solution: such a solution is refracted the same way as its reference stars, so
+   it already absorbs the correction, and applying it again would double it. In practice this
+   means the correction does not run on a typical measured position today, since those come from a
+   plate solution; it is also always skipped for space telescopes and below 1° altitude.
 4. **Annual aberration** is only logged: the plate solution against the catalog already includes
    it. Precession and nutation are not applied either, because the catalog stars already give
    ICRF (J2000) coordinates, which is what the report uses (`sys=ICRF`).
@@ -867,8 +872,13 @@ mostra cada um.
 1. **Centroide:** uma **PSF** gaussiana elíptica (a forma da luz de uma estrela) é ajustada
    (método de Levenberg–Marquardt) para achar o centro exato.
 2. **Posição no céu** pelo WCS.
-3. **Refração atmosférica** (o ar curva a luz, cerca de 1–2′ a 30° de altura, mais perto do horizonte) é corrigida em
-   imagens feitas do solo. Ignorada para telescópios espaciais e abaixo de 1° de altura.
+3. **Refração atmosférica** (o ar curva a luz, cerca de 1-2' a 30° de altura, mais perto do
+   horizonte) é corrigida só para uma posição terrestre que **não** tenha vindo de uma solução de
+   plate-solve por catálogo: essa solução é refratada do mesmo jeito que suas estrelas de
+   referência, então já absorve a correção, e aplicá-la de novo dobraria o efeito. Na prática isso
+   significa que a correção não roda sobre a posição medida típica de hoje, já que estas vêm de
+   uma solução de plate-solve; ela também é sempre ignorada para telescópios espaciais e abaixo de
+   1° de altura.
 4. **Aberração anual** só vai para o Registro: a solução de placa com o catálogo já a inclui.
    Precessão e nutação também não são aplicadas, porque as estrelas do catálogo já dão
    coordenadas ICRF (J2000), que é o que o relatório usa (`sys=ICRF`).
@@ -895,17 +905,17 @@ growing radius. The **light curve** plots the magnitude of your measurements aga
 **What it's for:** choosing the best aperture radius; seeing an asteroid's brightness change
 (rotation) or spotting a bad measurement.
 **How to do it:**
-- **Tools → Growth Curve…** (`Ctrl+Shift+G`) / **Ferramentas → Curva de Crescimento…** (needs
+- **Utilities → Growth Curve…** (`Ctrl+Shift+G`) / **Utilitários → Curva de Crescimento…** (needs
   detected stars): choose a star and radii, **Compute**, then **Use optimal aperture (N px)**,
   which switches the aperture to manual mode in Settings.
-- **Tools → Light Curve…** / **Ferramentas → Curva de Luz…**: choose "All objects" or one object;
+- **Utilities → Light Curve…** (`Ctrl+Shift+L`) / **Utilitários → Curva de Luz…**: choose "All objects" or one object;
   **Export PNG…**. It updates when you add measurements; click a point to open its image.
 
-> 🇬🇧 ⚠️ **Watch out:** the menu shows `Ctrl+L` for Light Curve, but the same key belongs to
-> Load Images, so it may do nothing. **Use the menu.**
+> 🇬🇧 💡 **Shortcut:** Light Curve is `Ctrl+Shift+L`. In 1.1.0 and earlier the menu showed
+> `Ctrl+L`, which clashed with Import Images and could do nothing; there, use the menu.
 >
-> 🇧🇷 ⚠️ **Atenção:** o menu mostra `Ctrl+L` para Curva de Luz, mas a mesma tecla é de Carregar
-> Imagens, então pode não fazer nada. **Use o menu.**
+> 🇧🇷 💡 **Atalho:** a Curva de Luz é `Ctrl+Shift+L`. Na 1.1.0 e anteriores o menu mostrava
+> `Ctrl+L`, que conflitava com Importar Imagens e podia não fazer nada; lá, use o menu.
 
 🇧🇷 **Português**
 **O que é:** a **curva de crescimento** mostra quanto da luz de uma estrela cai dentro de
@@ -914,10 +924,10 @@ tempo.
 **Para que serve:** escolher o melhor raio de abertura; ver a variação de brilho de um asteroide
 (rotação) ou achar uma medição ruim.
 **Como fazer:**
-- **Ferramentas → Curva de Crescimento…** (`Ctrl+Shift+G`) (precisa de estrelas detectadas):
-  escolha uma estrela e os raios, **Compute**, depois **Use optimal aperture (N px)**, que passa a
+- **Utilitários → Curva de Crescimento…** (`Ctrl+Shift+G`) (precisa de estrelas detectadas):
+  escolha uma estrela e os raios, **Calcular**, depois **Usar abertura ótima (N px)**, que passa a
   abertura para o modo manual nas Configurações.
-- **Ferramentas → Curva de Luz…**: escolha "All objects" ou um objeto; **Export PNG…**. Atualiza
+- **Utilitários → Curva de Luz…** (`Ctrl+Shift+L`): escolha "Todos os objetos" ou um objeto; **Exportar PNG…**. Atualiza
   quando você adiciona medições; clique num ponto para abrir a imagem dele.
 
 ---
@@ -963,9 +973,9 @@ separadas por `|`). Ele **não** gera o antigo formato MPC de 80 colunas.
    relatório ADES").
 2. **Arquivo → Ver Arquivo de Relatório ADES** (ou a barra de ferramentas, ou a etapa 6 do Fluxo
    de Trabalho). A janela "Pré-visualização do relatório ADES 2022" tem as abas **XML** e **PSV**.
-3. Botões: **Save…** (aba visível), **Save to Reports Folder** (os dois arquivos), **Copy**,
-   **Export PDF…** (resumo com miniaturas e tabela), **Enviar para Professor** (só se o "E-mail do
-   Professor" estiver preenchido), **Submit to MPC (HTTP)**, **Submit to MPC (Email)**, **Close**.
+3. Botões: **Salvar…** (aba visível), **Salvar na Pasta de Relatórios** (os dois arquivos), **Copiar**,
+   **Exportar PDF…** (resumo com miniaturas e tabela), **Enviar para Professor** (só se o "E-mail do
+   Professor" estiver preenchido), **Enviar ao MPC (HTTP)**, **Enviar ao MPC (E-mail)**, **Fechar**.
 4. A banda da magnitude vem do FILTER da imagem ou da "Banda padrão" em Configurações → Detecção;
    mude linha a linha no painel Observações. "Incluir magnitude no relatório ADES" desliga as
    magnitudes.
@@ -987,12 +997,12 @@ separadas por `|`). Ele **não** gera o antigo formato MPC de 80 colunas.
 🟢 Beginner / Iniciante
 
 🇬🇧 **English**
-**What it is:** the **Workflow** panel (left) lists six steps: 1 Load Images, 2 Data Reduction,
-3 Known Object Overlay, 4 Blink Images, 5 Measure Objects, 6 ADES Report. ○ = not yet, ▶ = next,
+**What it is:** the **Workflow** panel (left) lists six steps: 1 Import Images, 2 Run Data Reduction,
+3 Show Known Objects, 4 Begin Blink Mode, 5 Measure Objects, 6 ADES Report. ○ = not yet, ▶ = next,
 ✓ = done. The next step has a **▶ Do it** button (during reduction it becomes **⏹ Parar**).
 **What it's for:** guiding beginners and classes step by step.
 **How to do it:**
-- Show/hide: **Windows → View Workflow Panel** / **Janelas → Exibir painel de fluxo de trabalho**.
+- Show/hide: **Window → View Workflow Panel** / **Janela → Exibir painel de fluxo de trabalho**.
 - Tick **Fluxo automático** to run steps 2, 3 and 4 by themselves after loading.
 - For teachers: **File → Exportar Configuração da Escola...** saves all settings to an `.ini`
   file; students load it with **File → Importar Configuração da Escola...** (both shown in
@@ -1000,13 +1010,13 @@ separadas por `|`). Ele **não** gera o antigo formato MPC de 80 colunas.
   the **Enviar para Professor** button.
 
 🇧🇷 **Português**
-**O que é:** o painel **Fluxo de Trabalho** (à esquerda) lista seis etapas: 1 Carregar Imagens,
-2 Redução de Dados, 3 Obj. Conhecidos, 4 Piscar Imagens, 5 Medir Objetos, 6 Relatório ADES.
+**O que é:** o painel **Fluxo de Trabalho** (à esquerda) lista seis etapas: 1 Importar Imagens,
+2 Executar Redução de Dados, 3 Mostrar Conhecidos, 4 Ativar Modo de Piscagem, 5 Medir Objetos, 6 Relatório ADES.
 ○ = ainda não, ▶ = próxima, ✓ = feita. A próxima etapa tem o botão **▶ Executar** (durante a
 redução vira **⏹ Parar**).
 **Para que serve:** guiar iniciantes e turmas passo a passo.
 **Como fazer:**
-- Mostrar/esconder: **Janelas → Exibir painel de fluxo de trabalho**.
+- Mostrar/esconder: **Janela → Exibir painel de fluxo de trabalho**.
 - Marque **Fluxo automático** para rodar sozinhas as etapas 2, 3 e 4 depois de carregar.
 - Para professores: **Arquivo → Exportar Configuração da Escola...** salva todas as configurações
   num arquivo `.ini`; os alunos carregam com **Arquivo → Importar Configuração da Escola...**.
@@ -1024,12 +1034,12 @@ redução vira **⏹ Parar**).
 **What it's for:** a dark theme protects your night vision at the telescope; hidden panels can
 be brought back.
 **How to do it:**
-- **Windows → Toggle Day/Night Mode** / **Janelas → Alternar modo Dia/Noite**, or the moon/sun
+- **Window → Toggle Day/Night Mode** / **Janela → Alternar modo Dia/Noite**, or the moon/sun
   icon on the toolbar: Night → Day → Auto (follows the system). Also **Settings → Display →
-  Theme**. `Ctrl+Shift+T` is assigned twice (menu and toolbar), so it may not respond; use the
-  menu or icon.
+  Theme**. The shortcut `Ctrl+Shift+T` does the same as the icon. (In 1.1.0 and earlier it
+  was assigned twice and might not respond; there, use the menu or icon.)
 - **Settings → Display → Language**: English or Português (BR). A restart is needed.
-- **Windows → View …**: Standard, Display and Blink toolbars; Workflow, Calibration, Images, Log,
+- **Window → View …**: Standard, Display and Blink toolbars; Workflow, Calibration, Images, Log,
   Observations and Image Catalog panels.
 - The **Log** panel (**File → View Log File** only shows this panel, no file is opened) has
   **Copy all** and **Clear** buttons.
@@ -1039,11 +1049,12 @@ be brought back.
 **Para que serve:** o tema escuro protege sua visão noturna no telescópio; painéis escondidos
 podem voltar.
 **Como fazer:**
-- **Janelas → Alternar modo Dia/Noite**, ou o ícone de lua/sol na barra: Noite → Dia →
-  Automático (segue o sistema). Também **Configurações → Exibição → Tema**. `Ctrl+Shift+T` está
-  ligado duas vezes (menu e barra), então pode não responder; use o menu ou o ícone.
+- **Janela → Alternar modo Dia/Noite**, ou o ícone de lua/sol na barra: Noite → Dia →
+  Automático (segue o sistema). Também **Configurações → Exibição → Tema**. O atalho
+  `Ctrl+Shift+T` faz o mesmo que o ícone. (Na 1.1.0 e anteriores ele estava ligado duas vezes e
+  podia não responder; lá, use o menu ou o ícone.)
 - **Configurações → Exibição → Idioma**: English ou Português (BR). É preciso reiniciar.
-- **Janelas → Exibir …**: barras padrão, de exibição e de piscar; painéis de fluxo de trabalho,
+- **Janela → Exibir …**: barras padrão, de exibição e de piscar; painéis de fluxo de trabalho,
   calibração, imagens, log, observações e catálogo de imagens.
 - O painel **Registro** (**Arquivo → Ver Arquivo de Log** só mostra esse painel, não abre arquivo)
   tem os botões **Copiar tudo** e **Limpar**.
@@ -1055,18 +1066,20 @@ podem voltar.
 🟢 Beginner / Iniciante
 
 🇬🇧 **English**
-- **Help → Help Contents** (`F1`) / **Ajuda → Conteúdo da Ajuda**: built-in help, with an
+- **Help → Help Topics** (`F1`) / **Ajuda → Tópicos de Ajuda**: built-in help, with an
   English / Português (BR) selector.
-- **Help → About...** / **Ajuda → Sobre...**: version, credits and licence (AGPL-3.0).
-- **Help → Registration...** / **Ajuda → Registro...** only shows a status-bar message. It says
-  "MIT open source", which is wrong: the licence is **AGPL-3.0**, as About says.
+- **Help → About AstroFind...** / **Ajuda → Sobre o AstroFind...**: version, credits and licence (AGPL-3.0).
+- **Help → Product Registration...** / **Ajuda → Registro do Produto...** only shows a status-bar message:
+  "Registration — not needed (free software, AGPL-3.0)". (Version 1.1.0 and earlier wrongly
+  said "MIT open source".)
 - **File → Exit** (`Ctrl+Q`) / **Arquivo → Sair** offers to save a modified project.
 
 🇧🇷 **Português**
-- **Ajuda → Conteúdo da Ajuda** (`F1`): ajuda embutida, com seletor English / Português (BR).
-- **Ajuda → Sobre...**: versão, créditos e licença (AGPL-3.0).
-- **Ajuda → Registro...** só mostra uma mensagem na barra de status. Ela diz "código aberto MIT",
-  o que está errado: a licença é **AGPL-3.0**, como diz o Sobre.
+- **Ajuda → Tópicos de Ajuda** (`F1`): ajuda embutida, com seletor English / Português (BR).
+- **Ajuda → Sobre o AstroFind...**: versão, créditos e licença (AGPL-3.0).
+- **Ajuda → Registro do Produto...** só mostra uma mensagem na barra de status: "Registro — não é
+  necessário (software livre, AGPL-3.0)". (A versão 1.1.0 e anteriores diziam, errado, "código
+  aberto MIT".)
 - **Arquivo → Sair** (`Ctrl+Q`) oferece salvar um projeto modificado.
 
 ---
